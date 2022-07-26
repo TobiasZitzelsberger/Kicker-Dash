@@ -1,0 +1,88 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+
+public class Ball_Behavior : MonoBehaviour
+{
+    private Vector3 old_pos;
+    private bool timer_is_running = false;
+    private float timeLeft;
+
+    [SerializeField]
+    GameObject ballspawn;
+    [SerializeField]
+    public TextMeshProUGUI timer_text;
+    [SerializeField]
+    private GameObject camera;
+    [SerializeField]
+    public float addedForce;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        old_pos = transform.position;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        var vel = GetComponent<Rigidbody>().velocity;
+        var speed = vel.magnitude;
+        if (speed < 0.2F)
+        {
+            if (!timer_is_running)
+            {
+                timer_is_running = true;
+                timeLeft = 11.0F;
+            }
+            else if (timeLeft > 0)
+            {
+                timeLeft -= Time.deltaTime;
+                timer_text.text = "" + (int)timeLeft;
+            }
+            else
+            {
+                transform.position = ballspawn.transform.position;
+                timer_is_running = false;
+                timer_text.text = "";
+            }
+        }
+        else
+        {
+            timeLeft = 0;
+            timer_is_running = false;
+            timer_text.text = "";
+        }
+        old_pos = transform.position;
+
+        Vector3 camPos = camera.transform.position;
+        //camPos.x = transform.position.x;
+        camPos.z = transform.position.z;
+        camera.transform.position = Vector3.MoveTowards(camera.transform.position, camPos, 0.2f);
+    }
+
+    void OnCollisionEnter(Collision col)
+    {
+        // Calculate Angle Between the collision point and the player
+        Vector3 dir = col.contacts[0].point - transform.position;
+        // We then get the opposite (-Vector3) and normalize it
+        dir = -dir.normalized;
+
+        if (Mathf.Abs(dir.x) < 0.1F)
+            dir.x = dir.x * 10;
+        if (Mathf.Abs(dir.z) < 0.1F)
+            dir.z = dir.z * 10;
+        dir.y = 0;
+        if(col.gameObject.tag == "Wall")
+        {
+            GetComponent<Rigidbody>().AddForce(dir * (addedForce/4));
+        } else
+            GetComponent<Rigidbody>().AddForce(dir * addedForce);
+    }
+
+    void OnTriggerEnter(Collider col)
+    {
+
+    }
+}
