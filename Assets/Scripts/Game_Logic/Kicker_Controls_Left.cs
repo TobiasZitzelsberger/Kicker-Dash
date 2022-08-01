@@ -30,7 +30,7 @@ public class Kicker_Controls_Left : MonoBehaviour
                 float v = speed * t.deltaPosition.x * GameVariables.invertedRotation;
                 transform.Rotate(v, 0, 0);
 
-                float h = -0.035F * t.deltaPosition.y;
+                float h = -0.035F * t.deltaPosition.y * GameVariables.invertedMovement;
                 if (transform.position.x + h > left)
                 {
                     return;
@@ -43,9 +43,9 @@ public class Kicker_Controls_Left : MonoBehaviour
             }
         }
 
-        /*if (Input.GetMouseButton(0) && Input.mousePosition.x < (Screen.width / 2))
+        if (Input.GetMouseButton(0))
         {
-            float v = speed * Input.GetAxis("Mouse X");
+            float v = speed * Input.GetAxis("Mouse X") * 5;
             transform.Rotate(v, 0, 0);
 
             float h = -0.35F * Input.GetAxis("Mouse Y");
@@ -58,7 +58,7 @@ public class Kicker_Controls_Left : MonoBehaviour
                 return;
             }
             transform.position = transform.position + new Vector3(h, 0, 0);
-        }*/
+        }
     }
 }  
 

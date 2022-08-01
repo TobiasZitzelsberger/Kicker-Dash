@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using RiptideNetworking;
 using RiptideNetworking.Utils;
+using System;
 
 public enum ServerToClientId2 : ushort
 {
     playerSpawned = 1,
     serverPositions = 2,
     score = 3,
+    sync = 4,
+    timer = 5,
 }
 
 public enum ClientToServerId2 : ushort
@@ -37,6 +40,8 @@ public class NetworkManager_Server : MonoBehaviour
 
     public Server Server { get; private set; }
 
+    public ushort CurrentTick { get; private set; } = 0;
+
     private ushort port = 8043;
     [SerializeField] private ushort maxClientCount = 1;
 
@@ -60,6 +65,21 @@ public class NetworkManager_Server : MonoBehaviour
     private void FixedUpdate()
     {
         Server.Tick();
+
+        if(CurrentTick % 300 == 0)
+        {
+            SendSync();
+        }
+
+        CurrentTick++;
+    }
+
+    private void SendSync()
+    {
+        Message message = Message.Create(MessageSendMode.unreliable, (ushort)ServerToClientId.sync);
+        message.AddUShort(CurrentTick);
+
+        Server.SendToAll(message);
     }
 
     private void OnApplicationQuit()
@@ -69,6 +89,8 @@ public class NetworkManager_Server : MonoBehaviour
 
     private void PlayerLeft(object sender, ClientDisconnectedEventArgs e)
     {
-        //Destroy(Player.list[e.Id].gameObject);
+        Message msg = Message.Create(MessageSendMode.unreliable, (ushort)ServerToClientId2.sync);
+        msg.Add(CurrentTick);
+        Server.SendToAll(msg);
     }
 }

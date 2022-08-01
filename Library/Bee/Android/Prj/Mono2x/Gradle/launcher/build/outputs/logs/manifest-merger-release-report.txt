@@ -5,6 +5,7 @@ INJECTED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\l
 INJECTED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\launcher\src\main\AndroidManifest.xml:2:1-5:12
 INJECTED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\launcher\src\main\AndroidManifest.xml:2:1-5:12
 MERGED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:2:1-70:12
+MERGED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:2:1-36:12
 INJECTED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\launcher\src\main\AndroidManifest.xml:2:1-5:12
 INJECTED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\launcher\src\main\AndroidManifest.xml:2:1-5:12
 INJECTED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\launcher\src\main\AndroidManifest.xml:2:1-5:12
@@ -42,6 +43,8 @@ application
 ADDED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\launcher\src\main\AndroidManifest.xml:4:3-83
 MERGED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:30:5-68:19
 MERGED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:30:5-68:19
+MERGED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:13:5-34:19
+MERGED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:13:5-34:19
 	android:extractNativeLibs
 		ADDED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:30:18-50
 	android:label
@@ -54,6 +57,8 @@ INJECTED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\l
 INJECTED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\launcher\src\main\AndroidManifest.xml
 MERGED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:8:5-10:41
 MERGED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:8:5-10:41
+MERGED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:5:5-7:41
+MERGED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:5:5-7:41
 INJECTED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\launcher\src\main\AndroidManifest.xml
 INJECTED from C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\launcher\src\main\AndroidManifest.xml
 	android:targetSdkVersion
@@ -76,10 +81,14 @@ ADDED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mo
 		ADDED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:14:9-55
 uses-permission#android.permission.INTERNET
 ADDED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:17:5-67
+MERGED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:10:5-67
+MERGED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:10:5-67
 	android:name
 		ADDED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:17:22-64
 uses-permission#android.permission.ACCESS_NETWORK_STATE
 ADDED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:18:5-79
+MERGED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:9:5-79
+MERGED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:9:5-79
 	android:name
 		ADDED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:18:22-76
 uses-feature#android.hardware.touchscreen
@@ -168,3 +177,47 @@ ADDED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mo
 		ADDED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:67:13-47
 	android:name
 		ADDED from [:unityLibrary] C:\Users\tobiz\Kicker Dash\Library\Bee\Android\Prj\Mono2x\Gradle\unityLibrary\build\intermediates\library_manifest\release\AndroidManifest.xml:66:13-40
+uses-permission#com.google.android.gms.permission.AD_ID
+ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:11:5-79
+	android:name
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:11:22-76
+activity#com.unity3d.services.ads.adunit.AdUnitActivity
+ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:14:9-18:74
+	android:hardwareAccelerated
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:17:13-47
+	android:configChanges
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:16:13-170
+	android:theme
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:18:13-71
+	android:name
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:15:13-74
+activity#com.unity3d.services.ads.adunit.AdUnitTransparentActivity
+ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:19:9-23:86
+	android:hardwareAccelerated
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:22:13-47
+	android:configChanges
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:21:13-170
+	android:theme
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:23:13-83
+	android:name
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:20:13-85
+activity#com.unity3d.services.ads.adunit.AdUnitTransparentSoftwareActivity
+ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:24:9-28:86
+	android:hardwareAccelerated
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:27:13-48
+	android:configChanges
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:26:13-170
+	android:theme
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:28:13-83
+	android:name
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:25:13-93
+activity#com.unity3d.services.ads.adunit.AdUnitSoftwareActivity
+ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:29:9-33:74
+	android:hardwareAccelerated
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:32:13-48
+	android:configChanges
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:31:13-170
+	android:theme
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:33:13-71
+	android:name
+		ADDED from [:UnityAds:] C:\Users\tobiz\.gradle\caches\transforms-2\files-2.1\31dcac4757890acc894f4bb6dd7aa080\UnityAds\AndroidManifest.xml:30:13-82

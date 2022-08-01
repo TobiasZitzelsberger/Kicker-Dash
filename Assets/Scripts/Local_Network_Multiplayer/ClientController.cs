@@ -6,6 +6,8 @@ using UnityEngine;
 
 public class ClientController : MonoBehaviour
 {
+    [SerializeField] Interpolator interpolator;
+
     [SerializeField] GameObject ball;
     [SerializeField] GameObject goal;
     [SerializeField] GameObject middle;
@@ -14,6 +16,8 @@ public class ClientController : MonoBehaviour
     [SerializeField]
     List<GameObject> enemy_list;
 
+    static bool isTeleport = false;
+    static ushort tick = 1;
     static Vector3 ballVector = new Vector3(0, 0, 0);
     static Quaternion ballRotation = new Quaternion();
     static Vector3 goalVector;
@@ -22,6 +26,9 @@ public class ClientController : MonoBehaviour
     static Quaternion goalRotation;
     static Quaternion middleRotation;
     static Quaternion offenseRotation;
+
+    [SerializeField] TextMeshProUGUI timerText;
+    static string timer = "";
 
     [SerializeField] TextMeshProUGUI rightScore;
     [SerializeField] TextMeshProUGUI leftScore;
@@ -33,6 +40,10 @@ public class ClientController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        GameVariables.invertedMovement = -1; // because of flipped camera
+
+        Time.timeScale = 1.0f;
+        gameoverButton.SetActive(false);
         goalVector = enemy_list[0].transform.position;
         middleVector = enemy_list[1].transform.position;
         offenseVector = enemy_list[2].transform.position;
@@ -41,21 +52,11 @@ public class ClientController : MonoBehaviour
         offenseRotation = enemy_list[2].transform.rotation;
     }
 
-    void Update()
-    {
-        rightScore.text = rScore;
-        leftScore.text = lScore;
-
-        if (rScore == "5" || lScore == "5")
-        {
-            Time.timeScale = 0.0f;
-            gameoverButton.SetActive(true);
-        } 
-    }
-
-
     void FixedUpdate()
     {
+        Time.timeScale = 1.0f;
+        gameoverButton.SetActive(false);
+
         Message message = Message.Create(MessageSendMode.unreliable, (ushort)ClientToServerId.clientPositions);
         message.AddVector3(goal.transform.position);
         message.AddQuaternion(goal.transform.rotation);
@@ -65,6 +66,7 @@ public class ClientController : MonoBehaviour
         message.AddQuaternion(offense.transform.rotation);
         NetworkManager_Client.Singleton.Client.Send(message);
 
+        interpolator.NewUpdate(tick, isTeleport, ballVector);
         ball.transform.position = Vector3.MoveTowards(ball.transform.position, ballVector, 8f);
         ball.transform.rotation = ballRotation;
         enemy_list[0].transform.position = goalVector;
@@ -73,14 +75,29 @@ public class ClientController : MonoBehaviour
         enemy_list[1].transform.rotation = middleRotation;
         enemy_list[2].transform.position = offenseVector;
         enemy_list[2].transform.rotation = offenseRotation;
+
+        rightScore.text = rScore;
+        leftScore.text = lScore;
+
+        if (rScore == "5" || lScore == "5")
+        {
+            GameVariables.invertedMovement = 1;
+            Time.timeScale = 0.0f;
+            rScore = "0";
+            lScore = "0";
+            gameoverButton.SetActive(true);
+        }
+
+        timerText.text = timer;
     }
 
     #region Messages
     [MessageHandler((ushort)ServerToClientId.serverPositions)]
     private static void setPositionsClient(Message msg)
     {
+        tick = msg.GetUShort();
+        isTeleport = msg.GetBool();
         ballVector = msg.GetVector3();
-        ballRotation = msg.GetQuaternion();
         goalVector = msg.GetVector3();
         goalRotation = msg.GetQuaternion();
         middleVector = msg.GetVector3();
@@ -94,6 +111,12 @@ public class ClientController : MonoBehaviour
     {
         lScore = msg.GetString().ToString();
         rScore = msg.GetString().ToString();
+    }
+
+    [MessageHandler((ushort)ServerToClientId.timer)]
+    private static void setTimer(Message msg)
+    {
+        timer = msg.GetString().ToString();
     }
 
     #endregion

@@ -29,9 +29,13 @@ public class ServerController : MonoBehaviour
 
     [SerializeField] GameObject gameoverButton;
 
+    private bool isTeleport = false;
+
     // Start is called before the first frame update
     void Start()
     {
+        Time.timeScale = 1.0f;
+        gameoverButton.SetActive(false);
         goalVector = enemy_list[0].transform.position;
         middleVector = enemy_list[1].transform.position;
         offenseVector = enemy_list[2].transform.position;
@@ -45,8 +49,9 @@ public class ServerController : MonoBehaviour
     void FixedUpdate()
     {
         Message message = Message.Create(MessageSendMode.unreliable, (ushort)ServerToClientId2.serverPositions);
+        message.AddUShort(NetworkManager_Server.Singleton.CurrentTick);
+        message.AddBool(false);
         message.AddVector3(ball.transform.position);
-        message.AddQuaternion(ball.transform.rotation);
         message.AddVector3(goal.transform.position);
         message.AddQuaternion(goal.transform.rotation);
         message.AddVector3(middle.transform.position);

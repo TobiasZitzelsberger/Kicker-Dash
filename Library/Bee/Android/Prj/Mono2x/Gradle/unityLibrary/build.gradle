@@ -3,6 +3,7 @@ apply plugin: 'com.android.library'
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation(name: 'UnityAds', ext:'aar')
 
 }
 
@@ -22,7 +23,7 @@ android {
             abiFilters 'armeabi-v7a'
         }
         versionCode 1
-        versionName '0.1'
+        versionName '0.2'
         consumerProguardFiles 'proguard-unity.txt'
     }
 

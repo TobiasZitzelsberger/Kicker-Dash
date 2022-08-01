@@ -2,12 +2,14 @@ ScriptsOnlyBuild:
   usedScripts:
     Assembly-CSharp.dll:
     - Ball_Behavior
+    - Camera_Behavior
     - ClientController
     - Enemy_AI
     - Enemy_Defense_AI
     - Enemy_Goalkeeper_AI
     - Goal_Script
     - IP_Script
+    - Interpolator
     - Kicker_Controls_Left
     - Kicker_Controls_Right
     - Main_Menu_Script
@@ -17,6 +19,8 @@ ScriptsOnlyBuild:
     - Player_Controller
     - ServerController
     - UI_Manager_Multiplayer
+    Unity.CollabProxy.Editor.dll:
+    - Unity.Cloud.Collaborate.UserInterface.CollaborateWindow
     Unity.Rider.Editor.dll:
     - Packages.Rider.Editor.UnitTesting.CallbackData
     Unity.TextMeshPro.dll:
@@ -103,7 +107,25 @@ ScriptsOnlyBuild:
     methodName: LoadClientMultiplayer
   - assembly: Assembly-CSharp
     fullTypeName: Main_Menu_Script
+    methodName: GoBack
+  - assembly: Assembly-CSharp
+    fullTypeName: Main_Menu_Script
     methodName: EasyDifficultyClick
+  - assembly: Assembly-CSharp
+    fullTypeName: Main_Menu_Script
+    methodName: LeftHandedClick
+  - assembly: Assembly-CSharp
+    fullTypeName: Main_Menu_Script
+    methodName: OneHandedClick
+  - assembly: Assembly-CSharp
+    fullTypeName: Main_Menu_Script
+    methodName: ActivateSettingsMenu
+  - assembly: Assembly-CSharp
+    fullTypeName: Main_Menu_Script
+    methodName: InvertedControlsClick
+  - assembly: Assembly-CSharp
+    fullTypeName: Pause_Menu_Script
+    methodName: QuitGame
   - assembly: Assembly-CSharp
     fullTypeName: Pause_Menu_Script
     methodName: ContinueGame
@@ -175,34 +197,31 @@ ScriptsOnlyBuild:
     methodName: OpenMultiplayerMenu
   - assembly: Assembly-CSharp
     fullTypeName: Pause_Menu_Script
+    methodName: QuitGameMultiplayer
+  - assembly: Assembly-CSharp
+    fullTypeName: Pause_Menu_Script
+    methodName: ContinueGame
+  - assembly: Assembly-CSharp
+    fullTypeName: Pause_Menu_Script
+    methodName: InvertControls
+  - assembly: Assembly-CSharp
+    fullTypeName: Pause_Menu_Script
+    methodName: OpenSettingsGameMenu
+  - assembly: Assembly-CSharp
+    fullTypeName: Pause_Menu_Script
+    methodName: OpenQuitGameMenu
+  - assembly: Assembly-CSharp
+    fullTypeName: Pause_Menu_Script
+    methodName: ContinueGame
+  - assembly: Assembly-CSharp
+    fullTypeName: Pause_Menu_Script
     methodName: QuitGame
+  - assembly: Assembly-CSharp
+    fullTypeName: Pause_Menu_Script
+    methodName: OpenMultiplayerMenu
   - assembly: Assembly-CSharp
     fullTypeName: UI_Manager_Multiplayer
     methodName: ConnectClicked
-  - assembly: Assembly-CSharp
-    fullTypeName: Pause_Menu_Script
-    methodName: ContinueGame
-  - assembly: Assembly-CSharp
-    fullTypeName: Pause_Menu_Script
-    methodName: InvertControls
-  - assembly: Assembly-CSharp
-    fullTypeName: Pause_Menu_Script
-    methodName: OpenSettingsGameMenu
-  - assembly: Assembly-CSharp
-    fullTypeName: Pause_Menu_Script
-    methodName: OpenQuitGameMenu
-  - assembly: Assembly-CSharp
-    fullTypeName: Pause_Menu_Script
-    methodName: ContinueGame
-  - assembly: Assembly-CSharp
-    fullTypeName: Pause_Menu_Script
-    methodName: QuitGame
-  - assembly: Assembly-CSharp
-    fullTypeName: Pause_Menu_Script
-    methodName: OpenMultiplayerMenu
-  - assembly: Assembly-CSharp
-    fullTypeName: Pause_Menu_Script
-    methodName: QuitGame
   sceneClasses:
     Assets/Scenes/3v3.unity:
     - Class: 1
@@ -231,6 +250,8 @@ ScriptsOnlyBuild:
       Script: {instanceID: 0}
     - Class: 81
       Script: {instanceID: 0}
+    - Class: 82
+      Script: {instanceID: 0}
     - Class: 89
       Script: {instanceID: 0}
     - Class: 104
@@ -238,39 +259,41 @@ ScriptsOnlyBuild:
     - Class: 108
       Script: {instanceID: 0}
     - Class: 114
-      Script: {instanceID: 1568}
+      Script: {instanceID: 1572}
     - Class: 114
-      Script: {instanceID: 2620}
+      Script: {instanceID: 1574}
     - Class: 114
-      Script: {instanceID: 2844}
+      Script: {instanceID: 1638}
     - Class: 114
-      Script: {instanceID: 3144}
+      Script: {instanceID: 2208}
     - Class: 114
-      Script: {instanceID: 5242}
+      Script: {instanceID: 2710}
     - Class: 114
-      Script: {instanceID: 5848}
+      Script: {instanceID: 2802}
     - Class: 114
-      Script: {instanceID: 6000}
+      Script: {instanceID: 2946}
     - Class: 114
-      Script: {instanceID: 6342}
+      Script: {instanceID: 3002}
     - Class: 114
-      Script: {instanceID: 28046}
+      Script: {instanceID: 3262}
     - Class: 114
-      Script: {instanceID: 28052}
+      Script: {instanceID: 3512}
     - Class: 114
-      Script: {instanceID: 28056}
+      Script: {instanceID: 4378}
     - Class: 114
-      Script: {instanceID: 28058}
+      Script: {instanceID: 5162}
     - Class: 114
-      Script: {instanceID: 28066}
+      Script: {instanceID: 5388}
     - Class: 114
-      Script: {instanceID: 28068}
+      Script: {instanceID: 5430}
     - Class: 114
-      Script: {instanceID: 28072}
+      Script: {instanceID: 6072}
     - Class: 114
-      Script: {instanceID: 28074}
+      Script: {instanceID: 6230}
     - Class: 114
-      Script: {instanceID: 28080}
+      Script: {instanceID: 6600}
+    - Class: 114
+      Script: {instanceID: 6780}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 128
@@ -329,39 +352,41 @@ ScriptsOnlyBuild:
     - Class: 108
       Script: {instanceID: 0}
     - Class: 114
-      Script: {instanceID: 1568}
+      Script: {instanceID: 1572}
     - Class: 114
-      Script: {instanceID: 2620}
+      Script: {instanceID: 1574}
     - Class: 114
-      Script: {instanceID: 2844}
+      Script: {instanceID: 1638}
     - Class: 114
-      Script: {instanceID: 3144}
+      Script: {instanceID: 2208}
     - Class: 114
-      Script: {instanceID: 5242}
+      Script: {instanceID: 2710}
     - Class: 114
-      Script: {instanceID: 5848}
+      Script: {instanceID: 2802}
     - Class: 114
-      Script: {instanceID: 6000}
+      Script: {instanceID: 2946}
     - Class: 114
-      Script: {instanceID: 6342}
+      Script: {instanceID: 3002}
     - Class: 114
-      Script: {instanceID: 28046}
+      Script: {instanceID: 3262}
     - Class: 114
-      Script: {instanceID: 28052}
+      Script: {instanceID: 3512}
     - Class: 114
-      Script: {instanceID: 28056}
+      Script: {instanceID: 4378}
     - Class: 114
-      Script: {instanceID: 28058}
+      Script: {instanceID: 5162}
     - Class: 114
-      Script: {instanceID: 28066}
+      Script: {instanceID: 5388}
     - Class: 114
-      Script: {instanceID: 28068}
+      Script: {instanceID: 5430}
     - Class: 114
-      Script: {instanceID: 28072}
+      Script: {instanceID: 6072}
     - Class: 114
-      Script: {instanceID: 28074}
+      Script: {instanceID: 6230}
     - Class: 114
-      Script: {instanceID: 28080}
+      Script: {instanceID: 6600}
+    - Class: 114
+      Script: {instanceID: 6780}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 128
@@ -410,29 +435,29 @@ ScriptsOnlyBuild:
     - Class: 108
       Script: {instanceID: 0}
     - Class: 114
-      Script: {instanceID: 1568}
+      Script: {instanceID: 1572}
     - Class: 114
-      Script: {instanceID: 2186}
+      Script: {instanceID: 1574}
     - Class: 114
-      Script: {instanceID: 2620}
+      Script: {instanceID: 2262}
     - Class: 114
-      Script: {instanceID: 2844}
+      Script: {instanceID: 2710}
     - Class: 114
-      Script: {instanceID: 3144}
+      Script: {instanceID: 2946}
     - Class: 114
-      Script: {instanceID: 4212}
+      Script: {instanceID: 3262}
     - Class: 114
-      Script: {instanceID: 4480}
+      Script: {instanceID: 4372}
     - Class: 114
-      Script: {instanceID: 5242}
+      Script: {instanceID: 4654}
     - Class: 114
-      Script: {instanceID: 5848}
+      Script: {instanceID: 5196}
     - Class: 114
-      Script: {instanceID: 6000}
+      Script: {instanceID: 5430}
     - Class: 114
-      Script: {instanceID: 6342}
+      Script: {instanceID: 6072}
     - Class: 114
-      Script: {instanceID: 28048}
+      Script: {instanceID: 6230}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 128
@@ -483,41 +508,45 @@ ScriptsOnlyBuild:
     - Class: 108
       Script: {instanceID: 0}
     - Class: 114
-      Script: {instanceID: 1568}
+      Script: {instanceID: 1572}
     - Class: 114
-      Script: {instanceID: 1694}
+      Script: {instanceID: 1574}
     - Class: 114
-      Script: {instanceID: 2620}
+      Script: {instanceID: 1638}
     - Class: 114
-      Script: {instanceID: 2844}
+      Script: {instanceID: 1748}
     - Class: 114
-      Script: {instanceID: 3144}
+      Script: {instanceID: 2710}
     - Class: 114
-      Script: {instanceID: 4196}
+      Script: {instanceID: 2802}
     - Class: 114
-      Script: {instanceID: 5026}
+      Script: {instanceID: 2946}
     - Class: 114
-      Script: {instanceID: 5242}
+      Script: {instanceID: 3262}
     - Class: 114
-      Script: {instanceID: 5848}
+      Script: {instanceID: 4354}
     - Class: 114
-      Script: {instanceID: 6000}
+      Script: {instanceID: 4378}
     - Class: 114
-      Script: {instanceID: 6342}
+      Script: {instanceID: 4790}
     - Class: 114
-      Script: {instanceID: 28050}
+      Script: {instanceID: 5162}
     - Class: 114
-      Script: {instanceID: 28052}
+      Script: {instanceID: 5210}
     - Class: 114
-      Script: {instanceID: 28056}
+      Script: {instanceID: 5430}
     - Class: 114
-      Script: {instanceID: 28060}
+      Script: {instanceID: 5938}
     - Class: 114
-      Script: {instanceID: 28068}
+      Script: {instanceID: 6072}
     - Class: 114
-      Script: {instanceID: 28070}
+      Script: {instanceID: 6230}
     - Class: 114
-      Script: {instanceID: 28072}
+      Script: {instanceID: 6704}
+    - Class: 114
+      Script: {instanceID: 6780}
+    - Class: 114
+      Script: {instanceID: 7954}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 128
@@ -576,39 +605,41 @@ ScriptsOnlyBuild:
     - Class: 108
       Script: {instanceID: 0}
     - Class: 114
-      Script: {instanceID: 1568}
+      Script: {instanceID: 1572}
     - Class: 114
-      Script: {instanceID: 2620}
+      Script: {instanceID: 1574}
     - Class: 114
-      Script: {instanceID: 2844}
+      Script: {instanceID: 1638}
     - Class: 114
-      Script: {instanceID: 3144}
+      Script: {instanceID: 2208}
     - Class: 114
-      Script: {instanceID: 5242}
+      Script: {instanceID: 2710}
     - Class: 114
-      Script: {instanceID: 5848}
+      Script: {instanceID: 2802}
     - Class: 114
-      Script: {instanceID: 6000}
+      Script: {instanceID: 2946}
     - Class: 114
-      Script: {instanceID: 6342}
+      Script: {instanceID: 3262}
     - Class: 114
-      Script: {instanceID: 28052}
+      Script: {instanceID: 3512}
     - Class: 114
-      Script: {instanceID: 28054}
+      Script: {instanceID: 3778}
     - Class: 114
-      Script: {instanceID: 28056}
+      Script: {instanceID: 4136}
     - Class: 114
-      Script: {instanceID: 28058}
+      Script: {instanceID: 4378}
     - Class: 114
-      Script: {instanceID: 28066}
+      Script: {instanceID: 5162}
     - Class: 114
-      Script: {instanceID: 28068}
+      Script: {instanceID: 5430}
     - Class: 114
-      Script: {instanceID: 28072}
+      Script: {instanceID: 5554}
     - Class: 114
-      Script: {instanceID: 28082}
+      Script: {instanceID: 6072}
     - Class: 114
-      Script: {instanceID: 28102}
+      Script: {instanceID: 6230}
+    - Class: 114
+      Script: {instanceID: 6780}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 128
@@ -636,16 +667,28 @@ ScriptsOnlyBuild:
   scriptHashData:
   - hash:
       serializedVersion: 2
-      Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
+      Hash: 748dd2a2a28da4e618912da5ac45684b
     assemblyName: UnityEngine.UI.dll
-    namespaceName: UnityEngine.UIElements
-    className: PanelRaycaster
+    namespaceName: UnityEngine.EventSystems
+    className: StandaloneInputModule
   - hash:
       serializedVersion: 2
       Hash: a6e561615949734e9f12f9b61661f43e
     assemblyName: UnityEngine.UI.dll
     namespaceName: UnityEngine.UI
     className: Image
+  - hash:
+      serializedVersion: 2
+      Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
+    assemblyName: UnityEngine.UI.dll
+    namespaceName: UnityEngine.UIElements
+    className: PanelRaycaster
+  - hash:
+      serializedVersion: 2
+      Hash: 4042509e49f533d005b7b95012a70953
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Kicker_Controls_Right
   - hash:
       serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
@@ -688,6 +731,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.Core.dll
     namespaceName: Unity.VisualScripting
     className: UnityOnMouseExitMessageListener
+  - hash:
+      serializedVersion: 2
+      Hash: 93743396b6cd5d3cf88df3a2e9418fb4
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Ball_Behavior
   - hash:
       serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
@@ -774,6 +823,24 @@ ScriptsOnlyBuild:
     className: UnityMessageListener
   - hash:
       serializedVersion: 2
+      Hash: fd0a0010d68b38860b95f4cd1af3f8c6
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Player_Controller
+  - hash:
+      serializedVersion: 2
+      Hash: a7ea7abfebcb495863ee0337f0267ec0
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: IndiePixel.UI
+    className: IP_UI_System
+  - hash:
+      serializedVersion: 2
+      Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
+    assemblyName: UnityEngine.Advertisements.dll
+    namespaceName: UnityEngine.Advertisements
+    className: Placeholder
+  - hash:
+      serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
     assemblyName: Unity.VisualScripting.Core.dll
     namespaceName: Unity.VisualScripting
@@ -808,6 +875,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.TextMeshPro.dll
     namespaceName: TMPro
     className: TMP_SpriteAnimator
+  - hash:
+      serializedVersion: 2
+      Hash: 09cd67ad437ea5c96b8d49d1283cf843
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Enemy_Defense_AI
   - hash:
       serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
@@ -882,6 +955,12 @@ ScriptsOnlyBuild:
     className: VariablesAsset
   - hash:
       serializedVersion: 2
+      Hash: 241b5d819df99b65bfe7963dee6d01e5
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Goal_Script
+  - hash:
+      serializedVersion: 2
       Hash: 2574ac7d50617d23cdefe4ad22f5e1ad
     assemblyName: Unity.VisualScripting.Flow.dll
     namespaceName: Unity.VisualScripting
@@ -904,6 +983,12 @@ ScriptsOnlyBuild:
     assemblyName: UnityEngine.UI.dll
     namespaceName: UnityEngine.EventSystems
     className: BaseInput
+  - hash:
+      serializedVersion: 2
+      Hash: 88e2c6f501bf5dead831a3e44c30de40
+    assemblyName: UnityEngine.Advertisements.dll
+    namespaceName: UnityEngine.Advertisements.Platform.Editor
+    className: BannerPlaceholder
   - hash:
       serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
@@ -930,6 +1015,12 @@ ScriptsOnlyBuild:
     className: UnityOnCollisionExit2DMessageListener
   - hash:
       serializedVersion: 2
+      Hash: 0c941a5123a7b19901bc189ce640cfeb
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: IP_Script
+  - hash:
+      serializedVersion: 2
       Hash: 2574ac7d50617d23cdefe4ad22f5e1ad
     assemblyName: Unity.VisualScripting.Flow.dll
     namespaceName: Unity.VisualScripting
@@ -952,6 +1043,18 @@ ScriptsOnlyBuild:
     assemblyName: UnityEngine.UI.dll
     namespaceName: UnityEngine.UI
     className: Mask
+  - hash:
+      serializedVersion: 2
+      Hash: 5e751e1901a15909f0a4a2b4f35ff50b
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: ServerController
+  - hash:
+      serializedVersion: 2
+      Hash: 957fdc03fec41a61ede8d00f646e9878
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: IndiePixel.UI
+    className: IP_UI_Screen
   - hash:
       serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
@@ -1002,6 +1105,12 @@ ScriptsOnlyBuild:
     className: TMP_Settings
   - hash:
       serializedVersion: 2
+      Hash: 4042509e49f533d005b7b95012a70953
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Kicker_Controls_Left
+  - hash:
+      serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
     assemblyName: Unity.VisualScripting.Core.dll
     namespaceName: Unity.VisualScripting
@@ -1012,6 +1121,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.Core.dll
     namespaceName: Unity.VisualScripting
     className: DictionaryAsset
+  - hash:
+      serializedVersion: 2
+      Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Camera_Behaviior
   - hash:
       serializedVersion: 2
       Hash: 6980e81ddc615a861309d2d659cc3760
@@ -1030,6 +1145,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.Core.dll
     namespaceName: Unity.VisualScripting
     className: UnityOnCancelMessageListener
+  - hash:
+      serializedVersion: 2
+      Hash: e9dc0d226d50f8c44fc002cb8fca0dc7
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: UI_Manager_Multiplayer
   - hash:
       serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
@@ -1074,10 +1195,22 @@ ScriptsOnlyBuild:
     className: UnityOnBeginDragMessageListener
   - hash:
       serializedVersion: 2
+      Hash: 7ab0c7259cdfda6cb3862878341772ae
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Pause_Menu_Script
+  - hash:
+      serializedVersion: 2
       Hash: 5ab533713adae59372fb3e10a585c186
     assemblyName: Unity.Timeline.dll
     namespaceName: UnityEngine.Timeline
     className: AnimationPlayableAsset
+  - hash:
+      serializedVersion: 2
+      Hash: 705a4d922e34d76b7651453ab753d619
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Main_Menu_Script
   - hash:
       serializedVersion: 2
       Hash: 77aaaaa51f7a8d8ff333a879741e47d2
@@ -1116,10 +1249,22 @@ ScriptsOnlyBuild:
     className: UnityOnCollisionEnter2DMessageListener
   - hash:
       serializedVersion: 2
+      Hash: 09cd67ad437ea5c96b8d49d1283cf843
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Enemy_AI
+  - hash:
+      serializedVersion: 2
       Hash: 300fd99066f8c288e85f5e81ce65fe34
     assemblyName: Unity.TextMeshPro.dll
     namespaceName: TMPro
     className: TMP_FontAsset
+  - hash:
+      serializedVersion: 2
+      Hash: 3d3595dc902ff6fd0f6bd5ce9a5a586c
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: NetworkManager_Server
   - hash:
       serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
@@ -1152,10 +1297,34 @@ ScriptsOnlyBuild:
     className: Text
   - hash:
       serializedVersion: 2
+      Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Player
+  - hash:
+      serializedVersion: 2
       Hash: 2574ac7d50617d23cdefe4ad22f5e1ad
     assemblyName: Unity.VisualScripting.State.dll
     namespaceName: Unity.VisualScripting
     className: StateGraphAsset
+  - hash:
+      serializedVersion: 2
+      Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: RestartButton_Script
+  - hash:
+      serializedVersion: 2
+      Hash: 046852903cd6ec97483b72a1e7a4ed33
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Interpolator
+  - hash:
+      serializedVersion: 2
+      Hash: a325152ad9563ed900af221c132fea36
+    assemblyName: UnityEngine.Advertisements.dll
+    namespaceName: UnityEngine.Advertisements.Utilities
+    className: CoroutineExecutor
   - hash:
       serializedVersion: 2
       Hash: a1aa98c78061c6f03a8c124cda576e67
@@ -1188,22 +1357,28 @@ ScriptsOnlyBuild:
     className: UnityOnMouseUpAsButtonMessageListener
   - hash:
       serializedVersion: 2
-      Hash: 748dd2a2a28da4e618912da5ac45684b
-    assemblyName: UnityEngine.UI.dll
-    namespaceName: UnityEngine.EventSystems
-    className: StandaloneInputModule
-  - hash:
-      serializedVersion: 2
       Hash: f7858108331b563fb41b80b729297acd
     assemblyName: UnityEngine.UI.dll
     namespaceName: UnityEngine.UI
     className: Scrollbar
   - hash:
       serializedVersion: 2
+      Hash: 333afce66ae767696dba2afb318dcc73
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: IndiePixel.UI
+    className: IP_TimedUI_Screen
+  - hash:
+      serializedVersion: 2
       Hash: 5dea360fb0b147724ac344e6f399c2f3
     assemblyName: Unity.TextMeshPro.dll
     namespaceName: TMPro
     className: TMP_SubMesh
+  - hash:
+      serializedVersion: 2
+      Hash: 7bb8f52926a01890c8bb564af726371c
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Enemy_Goalkeeper_AI
   - hash:
       serializedVersion: 2
       Hash: c3d3430df9e3ea95e3e3d587961390fb
@@ -1216,6 +1391,18 @@ ScriptsOnlyBuild:
     assemblyName: UnityEngine.TestRunner.dll
     namespaceName: UnityEngine.TestTools
     className: BeforeAfterTestCommandState
+  - hash:
+      serializedVersion: 2
+      Hash: 4061fa75dd230cc195c3d75f377cee83
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: ClientController
+  - hash:
+      serializedVersion: 2
+      Hash: ccb5cb3320380d404101a6d1fbdb086c
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: Camera_Behavior
   - hash:
       serializedVersion: 2
       Hash: 4fd8bf02e3089425d3502e26c44ba31a
@@ -1252,6 +1439,12 @@ ScriptsOnlyBuild:
     assemblyName: UnityEngine.UI.dll
     namespaceName: UnityEngine.UI
     className: VerticalLayoutGroup
+  - hash:
+      serializedVersion: 2
+      Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
+    assemblyName: UnityEngine.Advertisements.dll
+    namespaceName: UnityEngine.Advertisements.Utilities
+    className: ApplicationQuit
   - hash:
       serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
@@ -1344,6 +1537,12 @@ ScriptsOnlyBuild:
     className: ScrollRect
   - hash:
       serializedVersion: 2
+      Hash: d65ad80e1e18cc6370b94d3b05510474
+    assemblyName: Assembly-CSharp.dll
+    namespaceName: 
+    className: NetworkManager_Client
+  - hash:
+      serializedVersion: 2
       Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
     assemblyName: Unity.VisualScripting.Core.dll
     namespaceName: Unity.VisualScripting
@@ -1408,143 +1607,11 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.Core.dll
     namespaceName: Unity.VisualScripting
     className: UnityOnSliderValueChangedMessageListener
-  - hash:
-      serializedVersion: 2
-      Hash: 7bb8f52926a01890c8bb564af726371c
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Enemy_Goalkeeper_AI
-  - hash:
-      serializedVersion: 2
-      Hash: c874cea5c03badb27036580e4fc64cab
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Main_Menu_Script
-  - hash:
-      serializedVersion: 2
-      Hash: 45187dbc9607d67bc20d94c55f2a5ab7
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: ClientController
-  - hash:
-      serializedVersion: 2
-      Hash: 4042509e49f533d005b7b95012a70953
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Kicker_Controls_Left
-  - hash:
-      serializedVersion: 2
-      Hash: 3d3595dc902ff6fd0f6bd5ce9a5a586c
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: NetworkManager_Server
-  - hash:
-      serializedVersion: 2
-      Hash: 4042509e49f533d005b7b95012a70953
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Kicker_Controls_Right
-  - hash:
-      serializedVersion: 2
-      Hash: fd0a0010d68b38860b95f4cd1af3f8c6
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Player_Controller
-  - hash:
-      serializedVersion: 2
-      Hash: 65658d60b311b5da98c696f72fefc0b3
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: NetworkManager_Client
-  - hash:
-      serializedVersion: 2
-      Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: RestartButton_Script
-  - hash:
-      serializedVersion: 2
-      Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Player
-  - hash:
-      serializedVersion: 2
-      Hash: 241b5d819df99b65bfe7963dee6d01e5
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Goal_Script
-  - hash:
-      serializedVersion: 2
-      Hash: f2b62198eef9d82139b90b5963ecde5a
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Pause_Menu_Script
-  - hash:
-      serializedVersion: 2
-      Hash: e9dc0d226d50f8c44fc002cb8fca0dc7
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: UI_Manager_Multiplayer
-  - hash:
-      serializedVersion: 2
-      Hash: 93743396b6cd5d3cf88df3a2e9418fb4
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Ball_Behavior
-  - hash:
-      serializedVersion: 2
-      Hash: 09cd67ad437ea5c96b8d49d1283cf843
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Enemy_Defense_AI
-  - hash:
-      serializedVersion: 2
-      Hash: 71bb6a6b6c8f052f948db64c7dd3ca4f
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Camera_Behaviior
-  - hash:
-      serializedVersion: 2
-      Hash: 09cd67ad437ea5c96b8d49d1283cf843
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: Enemy_AI
-  - hash:
-      serializedVersion: 2
-      Hash: 5e751e1901a15909f0a4a2b4f35ff50b
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: ServerController
-  - hash:
-      serializedVersion: 2
-      Hash: 0c941a5123a7b19901bc189ce640cfeb
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: 
-    className: IP_Script
-  - hash:
-      serializedVersion: 2
-      Hash: a7ea7abfebcb495863ee0337f0267ec0
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: IndiePixel.UI
-    className: IP_UI_System
-  - hash:
-      serializedVersion: 2
-      Hash: 957fdc03fec41a61ede8d00f646e9878
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: IndiePixel.UI
-    className: IP_UI_Screen
-  - hash:
-      serializedVersion: 2
-      Hash: 333afce66ae767696dba2afb318dcc73
-    assemblyName: Assembly-CSharp.dll
-    namespaceName: IndiePixel.UI
-    className: IP_TimedUI_Screen
   platform: 13
   scenePathNames:
   - Assets/Scenes/Main_Menu.unity
   - Assets/Scenes/3v3.unity
   - Assets/Scenes/4v4.unity
-  - Assets/Scenes/Multiplayer_Client.unity
   - Assets/Scenes/Multiplayer_Host.unity
+  - Assets/Scenes/Multiplayer_Client.unity
   playerPath: C:/Users/tobiz/Desktop/Kicker Dash.apk

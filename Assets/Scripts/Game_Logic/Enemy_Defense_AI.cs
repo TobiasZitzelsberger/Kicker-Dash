@@ -79,7 +79,7 @@ public class Enemy_Defense_AI : MonoBehaviour
             {
                 rb.constraints = RigidbodyConstraints.None;
                 rb.constraints = RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationY | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezePositionY;
-                Vector3 t = new Vector3(-6000 * GameVariables.difficulty, 0, 0);
+                Vector3 t = new Vector3(-800 * GameVariables.difficulty, 0, 0);
                 rb.AddRelativeTorque(t);
             }
             else if (rb.rotation.x < 0.05f && rb.rotation.x > -0.05f) //lock rotation after ball is gone

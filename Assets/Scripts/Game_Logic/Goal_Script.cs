@@ -17,6 +17,11 @@ public class Goal_Script : MonoBehaviour
     {
     }
 
+    private void Update()
+    {
+        
+    }
+
     void OnTriggerEnter(Collider col)
     {
         if (col.gameObject.name == "Ball")

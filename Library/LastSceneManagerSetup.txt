@@ -1,5 +1,5 @@
 sceneSetups:
-- path: Assets/Scenes/Multiplayer_Host.unity
+- path: Assets/Scenes/3v3.unity
   isLoaded: 1
   isActive: 1
   isSubScene: 0

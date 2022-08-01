@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using RiptideNetworking;
 
 public class Ball_Behavior : MonoBehaviour
 {
@@ -29,12 +30,12 @@ public class Ball_Behavior : MonoBehaviour
     {
         var vel = GetComponent<Rigidbody>().velocity;
         var speed = vel.magnitude;
-        if (speed < 0.2F)
+        if (speed < 0.3F)
         {
             if (!timer_is_running)
             {
                 timer_is_running = true;
-                timeLeft = 11.0F;
+                timeLeft = 4.0F;
             }
             else if (timeLeft > 0)
             {
@@ -44,6 +45,11 @@ public class Ball_Behavior : MonoBehaviour
             else
             {
                 transform.position = ballspawn.transform.position;
+                float x = Random.Range(-1.0f, 1.0f);
+                float z = Random.Range(-1.0f, 1.0f);
+                x /= Mathf.Abs(x);
+                z /= Mathf.Abs(z);
+                GetComponent<Rigidbody>().AddForce(new Vector3(x*1000, 0.0F, z*1000));
                 timer_is_running = false;
                 timer_text.text = "";
             }
@@ -54,6 +60,12 @@ public class Ball_Behavior : MonoBehaviour
             timer_is_running = false;
             timer_text.text = "";
         }
+
+
+        Message message = Message.Create(MessageSendMode.reliable, (ushort)ServerToClientId2.timer);
+        message.AddString(timer_text.text);
+        NetworkManager_Server.Singleton.Server.SendToAll(message);
+
         old_pos = transform.position;
 
         Vector3 camPos = camera.transform.position;

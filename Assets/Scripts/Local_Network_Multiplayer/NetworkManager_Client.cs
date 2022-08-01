@@ -8,6 +8,8 @@ public enum ServerToClientId : ushort
     playerSpawned = 1,
     serverPositions = 2,
     score = 3,
+    sync = 4,
+    timer = 5,
 }
 
 public enum ClientToServerId : ushort
@@ -36,6 +38,33 @@ public class NetworkManager_Client : MonoBehaviour
 
     public Client Client { get; private set; }
 
+    private ushort _serverTick;
+
+    public ushort ServerTick
+    {
+        get => _serverTick;
+        set
+        {
+            _serverTick = value;
+            InterpolationTick = (ushort)(value - TicksBetweenPositionUpdates);
+        }
+    }
+
+    public ushort InterpolationTick{ get; private set; }
+
+    private ushort _ticksBetweenPositionUpdates = 2;
+    public ushort TicksBetweenPositionUpdates 
+    { 
+        get => _ticksBetweenPositionUpdates; 
+        private set
+        {
+            _ticksBetweenPositionUpdates = value;
+            InterpolationTick = (ushort)(ServerTick - value);
+        } 
+    }
+
+    [SerializeField] private ushort tickDivergenceTolerance = 1;
+
     [SerializeField] private string ip;
 
     private void Awake()
@@ -52,11 +81,15 @@ public class NetworkManager_Client : MonoBehaviour
         Client.ConnectionFailed += FailedToConnect;
         Client.ClientDisconnected += PlayerLeft;
         Client.Disconnected += DidDisconnect;
+
+        ServerTick = 2;
     }
 
     private void FixedUpdate()
     {
         Client.Tick();
+
+        ServerTick++;
     }
 
     private void OnApplicationQuit()
@@ -88,5 +121,20 @@ public class NetworkManager_Client : MonoBehaviour
     private void DidDisconnect(object sender, EventArgs e)
     {
         UI_Manager_Multiplayer.Singleton.BackToMain();
+    }
+
+    private void SetTick(ushort serverTick)
+    {
+        if (Mathf.Abs(ServerTick - serverTick) > tickDivergenceTolerance)
+        {
+            Debug.Log($"Client tick: {ServerTick} -> {serverTick}");
+            ServerTick = serverTick;
+        }
+    }
+
+    [MessageHandler((ushort)ServerToClientId.sync)]
+    public static void Sync(Message message)
+    {
+        Singleton.SetTick(message.GetUShort());
     }
 }

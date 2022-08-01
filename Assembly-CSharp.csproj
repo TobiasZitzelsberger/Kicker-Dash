@@ -56,30 +56,34 @@
     <Analyzer Include="C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\Scripts\Statics\GameVariables.cs" />
-    <Compile Include="Assets\Scripts\Game_Logic\Enemy_Goalkeeper_AI.cs" />
-    <Compile Include="Assets\Scripts\UI\Main_Menu_Script.cs" />
-    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\ClientController.cs" />
-    <Compile Include="Assets\Scripts\Game_Logic\Kicker_Controls_Left.cs" />
-    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\NetworkManager_Server.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Kicker_Controls_Right.cs" />
-    <Compile Include="Assets\Scripts\Game_Logic\Player_Controller.cs" />
-    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\NetworkManager_Client.cs" />
-    <Compile Include="Assets\Scripts\UI\RestartButton_Script.cs" />
-    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\Player.cs" />
-    <Compile Include="Assets\Scripts\Game_Logic\Goal_Script.cs" />
-    <Compile Include="Assets\Scripts\UI\Pause_Menu_Script.cs" />
-    <Compile Include="Assets\Scripts\UI\UI_Manager_Multiplayer.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Ball_Behavior.cs" />
+    <Compile Include="Assets\Scripts\Game_Logic\Player_Controller.cs" />
+    <Compile Include="Assets\UI_System\Code\Scripts\IP_UI_System.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Enemy_Defense_AI.cs" />
+    <Compile Include="Assets\Scripts\Game_Logic\Goal_Script.cs" />
+    <Compile Include="Assets\Scripts\IP_Script.cs" />
+    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\ServerController.cs" />
+    <Compile Include="Assets\UI_System\Code\Scripts\IP_UI_Screen.cs" />
+    <Compile Include="Assets\Scripts\Game_Logic\Kicker_Controls_Left.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Camera_Behaviior.cs" />
     <Compile Include="Assets\Scripts\Local_Network_Multiplayer\MessageExtensions.cs" />
+    <Compile Include="Assets\Scripts\UI\UI_Manager_Multiplayer.cs" />
+    <Compile Include="Assets\Scripts\UI\Pause_Menu_Script.cs" />
+    <Compile Include="Assets\Scripts\UI\Main_Menu_Script.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Enemy_AI.cs" />
-    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\ServerController.cs" />
-    <Compile Include="Assets\IP_Script.cs" />
-    <Compile Include="Assets\UI_System\Code\Scripts\IP_UI_System.cs" />
-    <Compile Include="Assets\UI_System\Code\Scripts\IP_UI_Screen.cs" />
+    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\NetworkManager_Server.cs" />
+    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\Player.cs" />
+    <Compile Include="Assets\Scripts\Persistency\PlayerData.cs" />
+    <Compile Include="Assets\Scripts\UI\RestartButton_Script.cs" />
+    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\Interpolator.cs" />
+    <Compile Include="Assets\Scripts\Persistency\GameVariables.cs" />
     <Compile Include="Assets\UI_System\Code\Scripts\Screen_Types\IP_TimedUI_Screen.cs" />
+    <Compile Include="Assets\Scripts\Game_Logic\Enemy_Goalkeeper_AI.cs" />
+    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\ClientController.cs" />
+    <Compile Include="Assets\Scripts\Camera_Behavior.cs" />
+    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\TransformUpdate.cs" />
+    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\NetworkManager_Client.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -341,6 +345,9 @@
     <Reference Include="UnityEditor.UnityConnectModule">
       <HintPath>C:\Program Files\Unity\Hub\Editor\2021.3.3f1\Editor\Data\Managed\UnityEngine\UnityEditor.UnityConnectModule.dll</HintPath>
     </Reference>
+    <Reference Include="RiptideNetworking">
+      <HintPath>Assets\Scripts\Local_Network_Multiplayer\RiptideNetworking.dll</HintPath>
+    </Reference>
     <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
       <HintPath>Library\PackageCache\com.unity.visualscripting@1.7.6\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
     </Reference>
@@ -349,9 +356,6 @@
     </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@3.0.2\Runtime\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="RiptideNetworking">
-      <HintPath>Assets\Scripts\Local_Network_Multiplayer\RiptideNetworking.dll</HintPath>
     </Reference>
     <Reference Include="Unity.Android.Types">
       <HintPath>C:\Program Files\Unity\Hub\Editor\2021.3.3f1\Editor\Data\PlaybackEngines\AndroidPlayer\Unity.Android.Types.dll</HintPath>
@@ -758,6 +762,9 @@
     <Reference Include="Unity.VisualScripting.SettingsProvider.Editor">
       <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.SettingsProvider.Editor.dll</HintPath>
     </Reference>
+    <Reference Include="UnityEngine.Advertisements">
+      <HintPath>Library\ScriptAssemblies\UnityEngine.Advertisements.dll</HintPath>
+    </Reference>
     <Reference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection">
       <HintPath>Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.dll</HintPath>
     </Reference>
@@ -793,6 +800,9 @@
     </Reference>
     <Reference Include="Unity.TestTools.CodeCoverage.Editor">
       <HintPath>Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.Advertisements.Editor">
+      <HintPath>Library\ScriptAssemblies\UnityEngine.Advertisements.Editor.dll</HintPath>
     </Reference>
     <Reference Include="Unity.VisualScripting.State">
       <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.State.dll</HintPath>
