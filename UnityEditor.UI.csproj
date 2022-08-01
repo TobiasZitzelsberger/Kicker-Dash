@@ -9,7 +9,7 @@
     <ProductVersion>10.0.20506</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <RootNamespace></RootNamespace>
-    <ProjectGuid>{BC358C13-267B-C952-A2C1-091C983460A9}</ProjectGuid>
+    <ProjectGuid>{7B5B4BA7-1784-4993-0C79-03FCE1EBD939}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <AssemblyName>UnityEditor.UI</AssemblyName>
@@ -779,7 +779,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="UnityEngine.UI.csproj">
-      <Project>{EC64CC5A-1C98-E8D5-6870-18297DD1B809}</Project>
+      <Project>{4F3D7CBB-7658-D1AE-0660-D260E93D70B3}</Project>
       <Name>UnityEngine.UI</Name>
     </ProjectReference>
   </ItemGroup>
