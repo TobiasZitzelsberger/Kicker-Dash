@@ -130,6 +130,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2094578130991394719, guid: e186e39988ea3d24bb7e9357555a6f54, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3368460465101983685, guid: e186e39988ea3d24bb7e9357555a6f54, type: 3}
       propertyPath: m_Name
       value: Enemy_Offense
@@ -177,6 +181,18 @@ PrefabInstance:
     - target: {fileID: 3368460465101983690, guid: e186e39988ea3d24bb7e9357555a6f54, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6343806248157034867, guid: e186e39988ea3d24bb7e9357555a6f54, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7390483219443058647, guid: e186e39988ea3d24bb7e9357555a6f54, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7412818285920876240, guid: e186e39988ea3d24bb7e9357555a6f54, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3368460465101983691, guid: e186e39988ea3d24bb7e9357555a6f54, type: 3}
@@ -586,6 +602,14 @@ PrefabInstance:
     - target: {fileID: 163438787934199753, guid: 8fc216845063f22469db6e1311b81eda, type: 3}
       propertyPath: m_Name
       value: Enemy_Goalkeeper
+      objectReference: {fileID: 0}
+    - target: {fileID: 8805149910163299180, guid: 8fc216845063f22469db6e1311b81eda, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8980034493621156451, guid: 8fc216845063f22469db6e1311b81eda, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 163438787934199800, guid: 8fc216845063f22469db6e1311b81eda, type: 3}
@@ -2536,6 +2560,18 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2199892852717565758, guid: 0062c927d6eb54340a9cc0a7cde4739b, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4039860624681558826, guid: 0062c927d6eb54340a9cc0a7cde4739b, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4440385430671252082, guid: 0062c927d6eb54340a9cc0a7cde4739b, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6828542165293741701, guid: 0062c927d6eb54340a9cc0a7cde4739b, type: 3}
       propertyPath: m_Name
       value: Enemy_Middle
@@ -2583,6 +2619,10 @@ PrefabInstance:
     - target: {fileID: 6828542165293741706, guid: 0062c927d6eb54340a9cc0a7cde4739b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7818161617182543006, guid: 0062c927d6eb54340a9cc0a7cde4739b, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6828542165293741704, guid: 0062c927d6eb54340a9cc0a7cde4739b, type: 3}
