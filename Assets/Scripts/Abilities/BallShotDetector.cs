@@ -3,36 +3,37 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Sits on the ball and reports contacts with the local player's rods. A contact counts as a
-/// shot when the figure moves towards the opponent goal fast enough at the contact point
-/// (measured by <see cref="KickerRodMotor.GetPointVelocity"/>). Added by <see cref="AbilityController"/>.
+/// Sits on the ball and reports contacts with the rods of both teams. A contact counts as a
+/// shot when the figure moves towards the goal its team attacks fast enough at the contact point.
+/// Player rods are measured by <see cref="KickerRodMotor"/>, AI and remote rods by
+/// <see cref="RodVelocityTracker"/>. Added by <see cref="AbilityController"/> (single player and host).
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Rigidbody))]
 public class BallShotDetector : MonoBehaviour
 {
-    [Tooltip("Minimum figure speed (units/s) towards the opponent goal that counts as a shot.")]
+    [Tooltip("Minimum figure speed (units/s) towards the attacked goal that counts as a shot.")]
     [SerializeField] private float minShotSpeed = 4f;
 
     [Tooltip("Ignore further shots by the same rod for this long (seconds).")]
     [SerializeField] private float shotCooldown = 0.2f;
 
-    [Header("Experimental: shot power from swing speed")]
+    [Header("Experimental: shot power from swing speed (player rods)")]
     [Tooltip("Off = previous behaviour (constant push). On = a fast swing gives the ball at least SwingTransfer x figure speed. Try it in play mode on the ball.")]
     [SerializeField] private bool swingSpeedShots = false;
 
     [SerializeField] private float swingTransfer = 0.35f;
     [SerializeField] private float maxSwingShotSpeed = 30f;
 
-    /// <summary>Any first contact between the ball and a figure of the local player.</summary>
-    public event Action<KickerRodMotor> PlayerTouched;
+    /// <summary>First contact between the ball and a figure of the given team.</summary>
+    public event Action<KickerTeam, Transform> Touched;
 
-    /// <summary>A real shot (fast enough towards the opponent goal) by the local player.</summary>
-    public event Action<ShotInfo> PlayerShot;
+    /// <summary>A real shot (fast enough towards the attacked goal).</summary>
+    public event Action<ShotInfo> Shot;
 
     private Rigidbody body;
     private float radius = 0.5f;
-    private readonly Dictionary<KickerRodMotor, float> lastShotTime = new Dictionary<KickerRodMotor, float>();
+    private readonly Dictionary<Transform, float> lastShotTime = new Dictionary<Transform, float>();
 
     private void Awake()
     {
@@ -58,26 +59,44 @@ public class BallShotDetector : MonoBehaviour
 
     private void HandleContact(Collision collision, bool firstContact)
     {
-        KickerRodMotor rod = collision.collider.GetComponentInParent<KickerRodMotor>();
-        if (rod == null || !rod.IsDriven)
-        {
-            return;
-        }
-
-        if (firstContact && PlayerTouched != null)
-        {
-            PlayerTouched(rod);
-        }
         if (collision.contactCount == 0)
         {
             return;
         }
-
         Vector3 point = collision.GetContact(0).point;
-        Vector3 figureVelocity = rod.GetPointVelocity(point);
-        figureVelocity.y = 0f;
 
-        Vector3 attack = rod.AttackDirection;
+        KickerTeam team;
+        Transform shooter;
+        Vector3 attack;
+        Vector3 figureVelocity;
+
+        KickerRodMotor motor = collision.collider.GetComponentInParent<KickerRodMotor>();
+        if (motor != null && motor.IsDriven)
+        {
+            team = KickerTeam.Player;
+            shooter = motor.transform;
+            attack = motor.AttackDirection;
+            figureVelocity = motor.GetPointVelocity(point);
+        }
+        else
+        {
+            RodVelocityTracker tracker = collision.collider.GetComponentInParent<RodVelocityTracker>();
+            if (tracker == null)
+            {
+                return;
+            }
+            team = KickerTeam.Opponent;
+            shooter = tracker.transform;
+            attack = tracker.AttackDirection;
+            figureVelocity = tracker.GetPointVelocity(point);
+        }
+
+        if (firstContact && Touched != null)
+        {
+            Touched(team, shooter);
+        }
+
+        figureVelocity.y = 0f;
         float forwardSpeed = Vector3.Dot(figureVelocity, attack);
         if (forwardSpeed < minShotSpeed)
         {
@@ -85,17 +104,18 @@ public class BallShotDetector : MonoBehaviour
         }
 
         float lastTime;
-        if (lastShotTime.TryGetValue(rod, out lastTime) && Time.time - lastTime < shotCooldown)
+        if (lastShotTime.TryGetValue(shooter, out lastTime) && Time.time - lastTime < shotCooldown)
         {
             return;
         }
-        lastShotTime[rod] = Time.time;
+        lastShotTime[shooter] = Time.time;
 
         Vector3 lateral = Vector3.Cross(Vector3.up, attack);
         Vector3 toContact = point - body.position;
         ShotInfo shot = new ShotInfo
         {
-            Rod = rod,
+            Team = team,
+            Shooter = shooter,
             Ball = body,
             ContactPoint = point,
             FigureVelocity = figureVelocity,
@@ -106,13 +126,13 @@ public class BallShotDetector : MonoBehaviour
             ContactOffset = radius > 0f ? Mathf.Clamp(Vector3.Dot(toContact, lateral) / radius, -1f, 1f) : 0f
         };
 
-        if (swingSpeedShots)
+        if (swingSpeedShots && team == KickerTeam.Player)
         {
             ApplySwingSpeed(shot);
         }
-        if (PlayerShot != null)
+        if (Shot != null)
         {
-            PlayerShot(shot);
+            Shot(shot);
         }
     }
 

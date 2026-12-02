@@ -43,8 +43,8 @@ public class Main_Menu_Script : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Escape / B: back to the game mode selection.
-        if (KickerInput.BackPressedThisFrame)
+        // Escape / B: back to the game mode selection (the settings overlay handles it itself).
+        if (KickerInput.BackPressedThisFrame && !SettingsMenu.BlocksInput)
             GoBack();
     }
 
@@ -134,6 +134,9 @@ public class Main_Menu_Script : MonoBehaviour
         backButton.SetActive(true);
         gameModeMenu.SetActive(false);
         settingsMenu.SetActive(true);
+
+        // PC settings (sensitivity, graphics, key bindings) as an overlay; refresh this panel afterwards.
+        SettingsMenu.EnsureEntryButton(settingsMenu.transform, new Vector2(0f, -230f), new Vector2(520f, 80f), 34f, ActivateSettingsMenu);
 
         if (GameVariables.invertedRotation == -1)
         {

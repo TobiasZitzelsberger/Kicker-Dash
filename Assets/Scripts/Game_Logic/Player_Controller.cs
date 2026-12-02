@@ -15,11 +15,14 @@ public class Player_Controller : MonoBehaviour
     [Tooltip("Opens the game on a second display if one is connected (e.g. for a cabinet). On a normal PC with two monitors this only shows a black second window, so it is off by default.")]
     [SerializeField] bool activateSecondDisplay = false;
 
-    [Tooltip("Power, Spin and Phase Shot with energy bar (single player only).")]
+    [Tooltip("Abilities with energy bar, loadout and AI usage.")]
     [SerializeField] bool enableAbilities = true;
 
-    [Tooltip("Abilities have no touch buttons yet, so they are off on phones by default.")]
-    [SerializeField] bool enableAbilitiesOnMobile = false;
+    [Tooltip("On phones the HUD slots are the touch buttons.")]
+    [SerializeField] bool enableAbilitiesOnMobile = true;
+
+    [Tooltip("Abilities in multiplayer (the host decides, the client sends requests).")]
+    [SerializeField] bool enableAbilitiesInMultiplayer = true;
 
     // Start is called before the first frame update
     void Start()
@@ -84,8 +87,9 @@ public class Player_Controller : MonoBehaviour
             }
         }
 
-        bool abilitiesAllowedHere = enableAbilitiesOnMobile || !Application.isMobilePlatform;
-        if (enableAbilities && abilitiesAllowedHere && !IsNetworkGame())
+        bool abilitiesAllowedHere = (enableAbilitiesOnMobile || !Application.isMobilePlatform)
+                                    && (enableAbilitiesInMultiplayer || !IsNetworkGame());
+        if (enableAbilities && abilitiesAllowedHere)
         {
             AbilityController.CreateForMatch();
         }
@@ -96,7 +100,11 @@ public class Player_Controller : MonoBehaviour
     {
         // Escape no longer quits the application: it opens the pause menu (Pause_Menu_Script).
 
-        if(lScore.text == "5" || rScore.text == "5")
+        // On the multiplayer client the score only exists as text (sent by the host).
+        bool decided = NetworkManager_Client.Singleton != null
+            ? MatchScore.LimitReachedByText(lScore.text, rScore.text)
+            : MatchScore.LimitReached;
+        if (decided)
         {
             Time.timeScale = 0f;
             gameoverButton.SetActive(true);
@@ -110,7 +118,6 @@ public class Player_Controller : MonoBehaviour
 
     static bool IsNetworkGame()
     {
-        // Abilities are not synchronised over the network yet.
         return NetworkManager_Server.Singleton != null || NetworkManager_Client.Singleton != null;
     }
 }

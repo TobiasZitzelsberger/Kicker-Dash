@@ -1,18 +1,29 @@
 using UnityEngine;
 
 /// <summary>
-/// Base class for abilities that change the next shot. Create tuned assets via
-/// Assets > Create > Kicker Dash > Abilities and assign them to the <see cref="AbilityController"/>;
-/// without assets the controller uses the default values from the code.
+/// Base class for abilities that change the next shot. The built-in abilities are created by
+/// <see cref="AbilityCatalog"/> with the default values from the code. To tune one, create an
+/// asset via Assets > Create > Kicker Dash > Abilities and put it into a folder
+/// "Resources/Abilities" - it replaces the built-in ability with the same <see cref="Id"/>.
 /// </summary>
 public abstract class ShotAbility : ScriptableObject
 {
+    /// <summary>Stable key (save games, network). Must not change once released.</summary>
+    public abstract string Id { get; }
+
     public abstract string DisplayName { get; }
+    public abstract string Description { get; }
     public abstract Color AbilityColor { get; }
     public abstract float EnergyCost { get; }
 
-    /// <summary>Minimum figure speed towards the opponent goal (units/s) needed to trigger.</summary>
+    /// <summary>Minimum figure speed towards the attacked goal (units/s) needed to trigger.</summary>
     public abstract float MinSwingSpeed { get; }
+
+    /// <summary>How long the trail / tint is shown (also used on the multiplayer client).</summary>
+    public virtual float VisualDuration
+    {
+        get { return 1f; }
+    }
 
     /// <summary>Short slow motion when the ability fires (seconds, real time). 0 = none.</summary>
     public virtual float HitStopDuration

@@ -2,20 +2,31 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum AbilityMode
+{
+    /// <summary>Single player against the AI.</summary>
+    Offline,
+
+    /// <summary>Multiplayer host: authoritative for both players.</summary>
+    Host,
+
+    /// <summary>Multiplayer client: asks the host, shows what the host reports.</summary>
+    Client
+}
+
 /// <summary>
-/// Arcade abilities for the local player.
-///  - Energy fills over time and with every ball contact of the player's figures.
-///  - An ability is armed with its button (Q / E / Space, LMB / RMB / MMB, RT / LT / RB).
-///  - It fires on the next real shot: the figure still has to hit the ball with enough swing,
-///    so the skill of the shot stays with the player.
-/// Created by Player_Controller in single player matches. The HUD is a placeholder (IMGUI).
+/// Runs the abilities of a match for both sides.
+///  - Energy fills over time, with every ball contact and after conceding a goal (comeback).
+///  - An ability is armed with its button (or the HUD slot on touch screens) and fires on the
+///    next real shot: the figure still has to hit the ball with enough swing.
+///  - The AI uses abilities in single player (more often on higher difficulty).
+///  - In multiplayer the host decides everything; the client only sends arm requests.
+///  - While a side has an ability armed, its figures pulse in the ability colour.
+/// Created by Player_Controller.
 /// </summary>
 [DisallowMultipleComponent]
 public class AbilityController : MonoBehaviour
 {
-    [Tooltip("Slots 1-3. Leave empty to use Power, Spin and Phase Shot with the default values.")]
-    [SerializeField] private List<ShotAbility> abilities = new List<ShotAbility>();
-
     [Header("Energy")]
     [SerializeField] private float maxEnergy = 100f;
     [SerializeField] private float startEnergy = 30f;
@@ -23,38 +34,66 @@ public class AbilityController : MonoBehaviour
     [SerializeField] private float energyPerTouch = 6f;
     [SerializeField] private float touchEnergyCooldown = 0.3f;
 
+    [Tooltip("Energy for the side that just conceded a goal.")]
+    [SerializeField] private float comebackEnergy = 20f;
+
     [Header("Activation")]
     [Tooltip("How long an armed ability waits for a shot (seconds).")]
     [SerializeField] private float armDuration = 3f;
 
-    [Header("HUD (placeholder)")]
+    [Header("Opponent AI")]
+    [SerializeField] private bool aiUsesAbilities = true;
+
+    [Tooltip("Seconds between two AI decisions.")]
+    [SerializeField] private float aiThinkInterval = 0.6f;
+
+    [Tooltip("Chance per decision to arm an ability, multiplied with the difficulty (1 / 1.5 / 2.5).")]
+    [SerializeField] private float aiArmChance = 0.15f;
+
+    [Header("Feedback")]
     [SerializeField] private bool showHud = true;
 
-    private readonly List<ShotAbility> createdDefaults = new List<ShotAbility>();
+    private const float StateSendInterval = 0.1f;
+    private const float RodRefreshInterval = 1f;
+
     private BallShotDetector detector;
     private BallEffects ballEffects;
-    private float armedUntil;
-    private float lastTouchEnergyTime = -999f;
-    private int lastPausedFrame = -1;
+    private Transform ball;
+    private Vector3 fieldCenter;
+    private Vector3 playerAttackDirection = Vector3.forward;
+    private bool hasPlayerAttackDirection;
 
-    private string message;
-    private Color messageColor = Color.white;
-    private float messageUntil;
-    private GUIStyle slotStyle;
-    private GUIStyle messageStyle;
-    private int styleScreenHeight;
+    private float lastLocalTouchEnergy = -999f;
+    private float lastOtherTouchEnergy = -999f;
+    private int lastPausedFrame = -1;
+    private float nextAiThink;
+    private float nextStateSend;
+    private float nextRodRefresh;
+    private List<Transform> playerRods = new List<Transform>();
+    private List<Transform> opponentRods = new List<Transform>();
+
+    private AbilityHud hud;
+    private LoadoutMenu loadoutMenu;
 
     public static AbilityController Instance { get; private set; }
 
-    public float Energy { get; private set; }
+    public AbilityMode Mode { get; private set; }
 
-    public float MaxEnergy
+    /// <summary>The player at this screen.</summary>
+    public AbilityUser LocalUser { get; private set; }
+
+    /// <summary>AI (single player), the client (on the host) or a mirror of the host (on the client).</summary>
+    public AbilityUser OtherUser { get; private set; }
+
+    public bool ShowHud
     {
-        get { return maxEnergy; }
+        get { return showHud; }
     }
 
-    /// <summary>Index of the armed ability, -1 if none.</summary>
-    public int ArmedIndex { get; private set; }
+    public bool IsLoadoutOpen
+    {
+        get { return loadoutMenu != null; }
+    }
 
     public static AbilityController CreateForMatch()
     {
@@ -69,54 +108,82 @@ public class AbilityController : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        ArmedIndex = -1;
-        if (abilities.Count == 0)
+
+        if (NetworkManager_Server.Singleton != null)
         {
-            AddDefault(ScriptableObject.CreateInstance<PowerShotAbility>());
-            AddDefault(ScriptableObject.CreateInstance<SpinShotAbility>());
-            AddDefault(ScriptableObject.CreateInstance<PhaseShotAbility>());
+            Mode = AbilityMode.Host;
         }
-        Energy = Mathf.Clamp(startEnergy, 0f, maxEnergy);
+        else if (NetworkManager_Client.Singleton != null)
+        {
+            Mode = AbilityMode.Client;
+        }
+        else
+        {
+            Mode = AbilityMode.Offline;
+        }
+
+        LocalUser = new AbilityUser(KickerTeam.Player, maxEnergy, startEnergy);
+        LocalUser.SetLoadout(AbilityCatalog.FromIds(PlayerData.save.loadout));
+
+        OtherUser = new AbilityUser(KickerTeam.Opponent, maxEnergy, startEnergy);
+        if (Mode == AbilityMode.Offline)
+        {
+            OtherUser.SetLoadout(AiLoadout());
+        }
     }
 
     private void Start()
     {
-        Ball_Behavior ball = FindObjectOfType<Ball_Behavior>();
-        if (ball == null)
+        GameObject ballObject = FindBall();
+        if (ballObject == null)
         {
-            Debug.LogWarning("AbilityController: no Ball_Behavior in this scene, abilities are disabled.");
+            Debug.LogWarning("AbilityController: no ball found, abilities are disabled.");
             enabled = false;
             return;
         }
+        ball = ballObject.transform;
+        fieldCenter = ball.position;
 
-        detector = ball.GetComponent<BallShotDetector>();
-        if (detector == null)
-        {
-            detector = ball.gameObject.AddComponent<BallShotDetector>();
-        }
-        ballEffects = ball.GetComponent<BallEffects>();
+        ballEffects = ballObject.GetComponent<BallEffects>();
         if (ballEffects == null)
         {
-            ballEffects = ball.gameObject.AddComponent<BallEffects>();
+            ballEffects = ballObject.AddComponent<BallEffects>();
         }
 
-        detector.PlayerTouched += OnPlayerTouched;
-        detector.PlayerShot += OnPlayerShot;
+        // Only the authoritative side simulates abilities.
+        if (Mode != AbilityMode.Client)
+        {
+            detector = ballObject.GetComponent<BallShotDetector>();
+            if (detector == null)
+            {
+                detector = ballObject.AddComponent<BallShotDetector>();
+            }
+            detector.Touched += OnTouched;
+            detector.Shot += OnShot;
+            MatchScore.GoalScored += OnGoal;
+        }
+
+        hud = AbilityHud.Create(this);
+
+        if (Mode == AbilityMode.Offline && PlayerData.save.chooseLoadoutBeforeMatch)
+        {
+            OpenLoadout();
+        }
     }
 
     private void OnDestroy()
     {
         if (detector != null)
         {
-            detector.PlayerTouched -= OnPlayerTouched;
-            detector.PlayerShot -= OnPlayerShot;
+            detector.Touched -= OnTouched;
+            detector.Shot -= OnShot;
         }
-        for (int i = 0; i < createdDefaults.Count; i++)
+        MatchScore.GoalScored -= OnGoal;
+        SetGlow(playerRods, null);
+        SetGlow(opponentRods, null);
+        if (hud != null)
         {
-            if (createdDefaults[i] != null)
-            {
-                Destroy(createdDefaults[i]);
-            }
+            Destroy(hud.gameObject);
         }
         if (Instance == this)
         {
@@ -124,92 +191,273 @@ public class AbilityController : MonoBehaviour
         }
     }
 
+    /// <summary>Opens the loadout screen (pauses the game until confirmed).</summary>
+    public void OpenLoadout()
+    {
+        if (loadoutMenu != null)
+        {
+            return;
+        }
+        LocalUser.Disarm();
+        loadoutMenu = LoadoutMenu.Open(AbilityCatalog.FromIds(PlayerData.save.loadout), OnLoadoutConfirmed);
+    }
+
+    private void OnLoadoutConfirmed(List<ShotAbility> loadout)
+    {
+        loadoutMenu = null;
+        LocalUser.SetLoadout(loadout);
+    }
+
     private void Update()
     {
-        if (Time.timeScale <= 0f)
+        UpdateRods();
+
+        if (Time.timeScale <= 0f || loadoutMenu != null)
         {
             lastPausedFrame = Time.frameCount;
+            UpdateGlow();
             return;
         }
 
-        Energy = Mathf.Min(maxEnergy, Energy + energyPerSecond * Time.deltaTime);
-        if (ArmedIndex >= 0 && Time.time > armedUntil)
+        if (Mode != AbilityMode.Client)
         {
-            ArmedIndex = -1;
+            LocalUser.Tick(Time.deltaTime, energyPerSecond, Time.time);
+            OtherUser.Tick(Time.deltaTime, energyPerSecond, Time.time);
+        }
+        if (Mode == AbilityMode.Offline && aiUsesAbilities)
+        {
+            TickAi();
+        }
+        if (Mode == AbilityMode.Host && Time.unscaledTime >= nextStateSend)
+        {
+            nextStateSend = Time.unscaledTime + StateSendInterval;
+            AbilityNetwork.SendState(OtherUser.Energy, OtherUser.ArmedId, LocalUser.ArmedId);
         }
 
         // The click on "Resume" must not arm an ability (left mouse button = slot 1).
-        if (Time.frameCount - lastPausedFrame <= 1)
+        if (Time.frameCount - lastPausedFrame > 1)
         {
-            return;
-        }
-
-        int slots = Mathf.Min(abilities.Count, KickerInput.AbilitySlotCount);
-        for (int i = 0; i < slots; i++)
-        {
-            if (KickerInput.AbilityPressedThisFrame(i))
+            int slots = Mathf.Min(LocalUser.SlotCount, KickerInput.AbilitySlotCount);
+            for (int i = 0; i < slots; i++)
             {
-                ToggleArm(i);
+                if (KickerInput.AbilityPressedThisFrame(i))
+                {
+                    RequestArm(i);
+                }
             }
         }
+
+        UpdateGlow();
     }
 
-    /// <summary>Arms the ability (or disarms it if it is already armed). Can be called from UI buttons.</summary>
-    public void ToggleArm(int index)
+    /// <summary>Arms (or disarms) the ability in the given slot of the local player. Used by keys, pads and the HUD.</summary>
+    public void RequestArm(int slot)
     {
-        if (index < 0 || index >= abilities.Count || abilities[index] == null)
+        if (Time.timeScale <= 0f || loadoutMenu != null)
         {
             return;
         }
-        if (ArmedIndex == index)
+        ShotAbility ability = LocalUser.GetSlot(slot);
+        if (ability == null)
         {
-            ArmedIndex = -1;
             return;
         }
-        if (Energy < abilities[index].EnergyCost)
+
+        bool disarm = LocalUser.Armed == ability;
+        if (!disarm && LocalUser.Energy < ability.EnergyCost)
         {
             ShowMessage("Not enough energy", new Color(1f, 1f, 1f, 0.75f), 0.6f);
             return;
         }
-        ArmedIndex = index;
-        armedUntil = Time.time + armDuration;
-    }
 
-    private void AddDefault(ShotAbility ability)
-    {
-        abilities.Add(ability);
-        createdDefaults.Add(ability);
-    }
-
-    private void OnPlayerTouched(KickerRodMotor rod)
-    {
-        if (Time.time - lastTouchEnergyTime < touchEnergyCooldown)
+        if (Mode == AbilityMode.Client)
         {
-            return;
-        }
-        lastTouchEnergyTime = Time.time;
-        Energy = Mathf.Min(maxEnergy, Energy + energyPerTouch);
-    }
-
-    private void OnPlayerShot(ShotInfo shot)
-    {
-        if (ArmedIndex < 0 || ArmedIndex >= abilities.Count || ballEffects == null)
-        {
-            return;
-        }
-        ShotAbility ability = abilities[ArmedIndex];
-        if (ability == null || shot.ForwardSpeed < ability.MinSwingSpeed || Energy < ability.EnergyCost)
-        {
+            // The host decides; the HUD updates when its answer arrives.
+            AbilityNetwork.SendArmRequest(disarm ? string.Empty : ability.Id);
             return;
         }
 
-        Energy -= ability.EnergyCost;
-        ArmedIndex = -1;
+        if (disarm)
+        {
+            LocalUser.Disarm();
+        }
+        else
+        {
+            LocalUser.TryArm(ability, Time.time, armDuration);
+        }
+    }
+
+    // ------------------------------------------------------------------------------ events
+
+    private void OnTouched(KickerTeam team, Transform rod)
+    {
+        if (team == KickerTeam.Player)
+        {
+            if (Time.time - lastLocalTouchEnergy >= touchEnergyCooldown)
+            {
+                lastLocalTouchEnergy = Time.time;
+                LocalUser.AddEnergy(energyPerTouch);
+            }
+        }
+        else if (Time.time - lastOtherTouchEnergy >= touchEnergyCooldown)
+        {
+            lastOtherTouchEnergy = Time.time;
+            OtherUser.AddEnergy(energyPerTouch);
+        }
+    }
+
+    private void OnShot(ShotInfo shot)
+    {
+        AbilityUser user = shot.Team == KickerTeam.Player ? LocalUser : OtherUser;
+        ShotAbility ability = user.ConsumeFor(shot);
+        if (ability == null || ballEffects == null)
+        {
+            return;
+        }
+
         ability.Apply(shot, ballEffects);
+        bool local = user == LocalUser;
+        PlayFeedback(ability, local);
 
-        ShowMessage(ability.DisplayName.ToUpperInvariant() + "!", ability.AbilityColor, 0.9f);
-        KickerInput.Rumble(ability.RumbleLow, ability.RumbleHigh, ability.RumbleDuration);
-        if (ability.HitStopDuration > 0f)
+        if (Mode == AbilityMode.Host)
+        {
+            AbilityNetwork.SendFired(!local, ability.Id);
+        }
+    }
+
+    private void OnGoal(Goal_Script goal)
+    {
+        if (!hasPlayerAttackDirection || goal == null)
+        {
+            return;
+        }
+        // A goal on the side the player attacks was scored by the player.
+        bool playerScored = Vector3.Dot(goal.transform.position - fieldCenter, playerAttackDirection) > 0f;
+        AbilityUser conceded = playerScored ? OtherUser : LocalUser;
+        conceded.AddEnergy(comebackEnergy);
+        LocalUser.Disarm();
+        OtherUser.Disarm();
+        if (ballEffects != null)
+        {
+            ballEffects.ClearEffects();
+        }
+    }
+
+    // ------------------------------------------------------------------------------ network
+
+    /// <summary>Host: the client wants to arm an ability (empty id = disarm).</summary>
+    public void OnRemoteArmRequest(string abilityId)
+    {
+        if (Mode != AbilityMode.Host)
+        {
+            return;
+        }
+        if (string.IsNullOrEmpty(abilityId))
+        {
+            OtherUser.Disarm();
+            return;
+        }
+        OtherUser.TryArm(AbilityCatalog.Get(abilityId), Time.time, armDuration);
+    }
+
+    /// <summary>Client: state reported by the host.</summary>
+    public void OnHostState(float clientEnergy, string clientArmedId, string hostArmedId)
+    {
+        if (Mode != AbilityMode.Client)
+        {
+            return;
+        }
+        LocalUser.SetMirror(clientEnergy, AbilityCatalog.Get(clientArmedId));
+        OtherUser.SetMirror(OtherUser.Energy, AbilityCatalog.Get(hostArmedId));
+    }
+
+    /// <summary>Client: an ability fired on the host.</summary>
+    public void OnHostFired(bool byClient, string abilityId)
+    {
+        if (Mode != AbilityMode.Client)
+        {
+            return;
+        }
+        ShotAbility ability = AbilityCatalog.Get(abilityId);
+        if (ability == null)
+        {
+            return;
+        }
+        if (byClient)
+        {
+            LocalUser.Disarm();
+        }
+        else
+        {
+            OtherUser.Disarm();
+        }
+        if (ballEffects != null)
+        {
+            ballEffects.Highlight(ability.AbilityColor, ability.VisualDuration);
+        }
+        PlayFeedback(ability, byClient);
+    }
+
+    // ------------------------------------------------------------------------------ AI
+
+    private List<ShotAbility> AiLoadout()
+    {
+        // Easy: no phase shot.
+        string[] ids = GameVariables.difficulty <= 1f
+            ? new[] { "power", "spin", "bank" }
+            : new[] { "power", "spin", "phase" };
+        return AbilityCatalog.FromIds(ids);
+    }
+
+    private void TickAi()
+    {
+        if (Time.time < nextAiThink)
+        {
+            return;
+        }
+        nextAiThink = Time.time + aiThinkInterval * UnityEngine.Random.Range(0.7f, 1.3f);
+
+        if (OtherUser.Armed != null || !hasPlayerAttackDirection)
+        {
+            return;
+        }
+        // Only when the ball is in the half the AI attacks.
+        if (Vector3.Dot(ball.position - fieldCenter, -playerAttackDirection) <= 0f)
+        {
+            return;
+        }
+        if (UnityEngine.Random.value > aiArmChance * GameVariables.difficulty)
+        {
+            return;
+        }
+
+        List<ShotAbility> affordable = new List<ShotAbility>();
+        for (int i = 0; i < OtherUser.SlotCount; i++)
+        {
+            ShotAbility ability = OtherUser.GetSlot(i);
+            if (ability != null && OtherUser.Energy >= ability.EnergyCost)
+            {
+                affordable.Add(ability);
+            }
+        }
+        if (affordable.Count > 0)
+        {
+            OtherUser.TryArm(affordable[UnityEngine.Random.Range(0, affordable.Count)], Time.time, armDuration);
+        }
+    }
+
+    // ------------------------------------------------------------------------------ feedback
+
+    private void PlayFeedback(ShotAbility ability, bool local)
+    {
+        string text = local ? ability.DisplayName.ToUpperInvariant() + "!" : "OPPONENT " + ability.DisplayName.ToUpperInvariant() + "!";
+        ShowMessage(text, ability.AbilityColor, 0.9f);
+        if (local)
+        {
+            KickerInput.Rumble(ability.RumbleLow, ability.RumbleHigh, ability.RumbleDuration);
+        }
+        // Slow motion would desync the two players in multiplayer.
+        if (Mode == AbilityMode.Offline && ability.HitStopDuration > 0f)
         {
             StartCoroutine(HitStop(ability.HitStopDuration));
         }
@@ -233,99 +481,98 @@ public class AbilityController : MonoBehaviour
 
     private void ShowMessage(string text, Color color, float duration)
     {
-        message = text;
-        messageColor = color;
-        messageUntil = Time.unscaledTime + duration;
+        if (hud != null)
+        {
+            hud.ShowMessage(text, color, duration);
+        }
     }
 
-    // ------------------------------------------------------------------------------ HUD
+    // ------------------------------------------------------------------------------ rods
 
-    private void OnGUI()
+    private void UpdateRods()
     {
-        if (!showHud || Time.timeScale <= 0f || abilities.Count == 0)
+        if (Time.unscaledTime < nextRodRefresh)
         {
             return;
         }
+        nextRodRefresh = Time.unscaledTime + RodRefreshInterval;
 
-        float scale = Screen.height / 1080f;
-        EnsureStyles(scale);
-        Color previous = GUI.color;
+        List<Transform> newPlayerRods = TeamRods.FindRoots(KickerTeam.Player);
+        List<Transform> newOpponentRods = TeamRods.FindRoots(KickerTeam.Opponent);
 
-        int count = abilities.Count;
-        float width = Mathf.Min(Screen.width - 40f * scale, (200f * count + 28f) * scale);
-        float height = 104f * scale;
-        Rect panel = new Rect((Screen.width - width) * 0.5f, Screen.height - height - 20f * scale, width, height);
-        DrawRect(panel, new Color(0f, 0f, 0f, 0.55f));
-
-        // Energy bar
-        Rect bar = new Rect(panel.x + 14f * scale, panel.y + 12f * scale, panel.width - 28f * scale, 12f * scale);
-        DrawRect(bar, new Color(1f, 1f, 1f, 0.15f));
-        DrawRect(new Rect(bar.x, bar.y, bar.width * Mathf.Clamp01(Energy / maxEnergy), bar.height), new Color(1f, 0.85f, 0.2f, 0.95f));
-
-        // Ability slots
-        float slotTop = bar.yMax + 10f * scale;
-        float slotWidth = bar.width / count;
-        for (int i = 0; i < count; i++)
+        // Rods that changed sides (or disappeared) must stop glowing.
+        for (int i = 0; i < playerRods.Count; i++)
         {
-            ShotAbility ability = abilities[i];
-            if (ability == null)
+            if (playerRods[i] != null && !newPlayerRods.Contains(playerRods[i]))
             {
-                continue;
+                SetGlow(playerRods[i], null);
             }
-            Rect slot = new Rect(bar.x + i * slotWidth + 4f * scale, slotTop, slotWidth - 8f * scale, panel.yMax - slotTop - 10f * scale);
-            bool armed = i == ArmedIndex;
-            bool affordable = Energy >= ability.EnergyCost;
-            Color tint = ability.AbilityColor;
-            DrawRect(slot, armed ? tint : new Color(tint.r, tint.g, tint.b, affordable ? 0.35f : 0.12f));
-
-            string label;
-            if (armed)
-            {
-                label = ability.DisplayName + "\nREADY - shoot!";
-            }
-            else
-            {
-                string hint = KickerInput.GetAbilityHint(i);
-                label = (hint.Length > 0 ? "[" + hint + "]  " : string.Empty) + ability.DisplayName
-                        + "\n" + Mathf.RoundToInt(ability.EnergyCost) + " energy";
-            }
-            GUI.color = armed ? Color.black : (affordable ? Color.white : new Color(1f, 1f, 1f, 0.45f));
-            GUI.Label(slot, label, slotStyle);
-            GUI.color = previous;
         }
-
-        if (!string.IsNullOrEmpty(message) && Time.unscaledTime < messageUntil)
+        for (int i = 0; i < opponentRods.Count; i++)
         {
-            GUI.color = messageColor;
-            GUI.Label(new Rect(0f, Screen.height * 0.3f, Screen.width, 90f * scale), message, messageStyle);
+            if (opponentRods[i] != null && !newOpponentRods.Contains(opponentRods[i]))
+            {
+                SetGlow(opponentRods[i], null);
+            }
         }
-        GUI.color = previous;
+        playerRods = newPlayerRods;
+        opponentRods = newOpponentRods;
+
+        if (!hasPlayerAttackDirection)
+        {
+            for (int i = 0; i < playerRods.Count; i++)
+            {
+                KickerRodMotor motor = playerRods[i].GetComponent<KickerRodMotor>();
+                if (motor != null)
+                {
+                    playerAttackDirection = motor.AttackDirection;
+                    hasPlayerAttackDirection = true;
+                    break;
+                }
+            }
+        }
     }
 
-    private void EnsureStyles(float scale)
+    private void UpdateGlow()
     {
-        if (slotStyle != null && styleScreenHeight == Screen.height)
+        SetGlow(playerRods, LocalUser.Armed);
+        SetGlow(opponentRods, OtherUser.Armed);
+    }
+
+    private static void SetGlow(List<Transform> rods, ShotAbility armed)
+    {
+        for (int i = 0; i < rods.Count; i++)
+        {
+            SetGlow(rods[i], armed);
+        }
+    }
+
+    private static void SetGlow(Transform rod, ShotAbility armed)
+    {
+        if (rod == null)
         {
             return;
         }
-        styleScreenHeight = Screen.height;
-
-        slotStyle = new GUIStyle(GUI.skin.label);
-        slotStyle.alignment = TextAnchor.MiddleCenter;
-        slotStyle.wordWrap = true;
-        slotStyle.fontStyle = FontStyle.Bold;
-        slotStyle.fontSize = Mathf.Max(10, Mathf.RoundToInt(19f * scale));
-        slotStyle.normal.textColor = Color.white;
-
-        messageStyle = new GUIStyle(slotStyle);
-        messageStyle.fontSize = Mathf.Max(16, Mathf.RoundToInt(56f * scale));
+        RodGlow glow = rod.GetComponent<RodGlow>();
+        if (glow == null)
+        {
+            if (armed == null)
+            {
+                return;
+            }
+            glow = rod.gameObject.AddComponent<RodGlow>();
+        }
+        glow.SetGlow(armed != null, armed != null ? armed.AbilityColor : Color.white);
     }
 
-    private static void DrawRect(Rect rect, Color color)
+    private GameObject FindBall()
     {
-        Color previous = GUI.color;
-        GUI.color = color;
-        GUI.DrawTexture(rect, Texture2D.whiteTexture);
-        GUI.color = previous;
+        if (Mode == AbilityMode.Client)
+        {
+            ClientController client = FindObjectOfType<ClientController>();
+            return client != null ? client.Ball : null;
+        }
+        Ball_Behavior behaviour = FindObjectOfType<Ball_Behavior>();
+        return behaviour != null ? behaviour.gameObject : null;
     }
 }

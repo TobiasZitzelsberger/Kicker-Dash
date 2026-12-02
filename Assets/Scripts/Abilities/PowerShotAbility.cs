@@ -8,6 +8,7 @@ using UnityEngine;
 public class PowerShotAbility : ShotAbility
 {
     [SerializeField] private string displayName = "Power Shot";
+    [SerializeField] private string description = "Much harder shot. Keeps your angle.";
     [SerializeField] private Color color = new Color(1f, 0.45f, 0.1f);
     [SerializeField] private float energyCost = 35f;
     [SerializeField] private float minSwingSpeed = 6f;
@@ -29,6 +30,21 @@ public class PowerShotAbility : ShotAbility
     [Header("Feedback")]
     [SerializeField] private float hitStop = 0.06f;
     [SerializeField] private float effectDuration = 0.8f;
+
+    public override string Id
+    {
+        get { return "power"; }
+    }
+
+    public override string Description
+    {
+        get { return description; }
+    }
+
+    public override float VisualDuration
+    {
+        get { return effectDuration; }
+    }
 
     public override string DisplayName
     {
