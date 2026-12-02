@@ -9,6 +9,9 @@ public class ClientController : MonoBehaviour
     [SerializeField] Interpolator interpolator;
 
     [SerializeField] GameObject ball;
+
+    /// <summary>The ball of this scene (used by the abilities).</summary>
+    public GameObject Ball { get { return ball; } }
     [SerializeField] GameObject goal;
     [SerializeField] GameObject middle;
     [SerializeField] GameObject offense;
@@ -50,6 +53,13 @@ public class ClientController : MonoBehaviour
         goalRotation = enemy_list[0].transform.rotation;
         middleRotation = enemy_list[1].transform.rotation;
         offenseRotation = enemy_list[2].transform.rotation;
+
+        // The other player's rods: measured for shots, abilities and the "armed" glow.
+        foreach (GameObject rod in enemy_list)
+        {
+            if (rod != null && rod.GetComponent<RodVelocityTracker>() == null)
+                rod.AddComponent<RodVelocityTracker>();
+        }
     }
 
     void FixedUpdate()
@@ -79,7 +89,7 @@ public class ClientController : MonoBehaviour
         rightScore.text = rScore;
         leftScore.text = lScore;
 
-        if (rScore == "5" || lScore == "5")
+        if (MatchScore.LimitReachedByText(rScore, lScore))
         {
             GameVariables.invertedMovement = 1;
             Time.timeScale = 0.0f;

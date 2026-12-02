@@ -11,6 +11,9 @@ public class ServerController : MonoBehaviour
     [SerializeField] private GameObject offense;
     [SerializeField] private GameObject ball;
 
+    /// <summary>The ball of this scene (used by the abilities).</summary>
+    public GameObject Ball { get { return ball; } }
+
     [SerializeField]
     List<GameObject> enemy_list;
 
@@ -44,6 +47,13 @@ public class ServerController : MonoBehaviour
         offenseRotation = enemy_list[2].transform.rotation;
 
         ipText2 = ipText;
+
+        // The other player's rods: measured for shots, abilities and the "armed" glow.
+        foreach (GameObject rod in enemy_list)
+        {
+            if (rod != null && rod.GetComponent<RodVelocityTracker>() == null)
+                rod.AddComponent<RodVelocityTracker>();
+        }
     }
 
     void FixedUpdate()
@@ -72,7 +82,7 @@ public class ServerController : MonoBehaviour
         message2.AddString(rightScore.text);
         NetworkManager_Server.Singleton.Server.SendToAll(message2);
 
-        if (rightScore.text == "5" || leftScore.text == "5")
+        if (MatchScore.LimitReached)
         {
             Time.timeScale = 0.0f;
             NetworkManager_Server.Singleton.Server.Stop();
