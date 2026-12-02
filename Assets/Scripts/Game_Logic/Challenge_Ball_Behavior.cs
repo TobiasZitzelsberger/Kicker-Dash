@@ -17,6 +17,9 @@ public class Challenge_Ball_Behavior : MonoBehaviour
     private GameObject camera;
     [SerializeField]
     public float addedForce;
+    [Tooltip("World units per second. The old value was 0.2 per frame, i.e. 12 at 60 FPS (independent of the frame rate now).")]
+    [SerializeField]
+    private float cameraFollowSpeed = 12f;
 
 
     // Start is called before the first frame update
@@ -33,7 +36,7 @@ public class Challenge_Ball_Behavior : MonoBehaviour
         Vector3 camPos = camera.transform.position;
         //camPos.x = transform.position.x;
         camPos.z = transform.position.z;
-        camera.transform.position = Vector3.MoveTowards(camera.transform.position, camPos, 0.2f);
+        camera.transform.position = Vector3.MoveTowards(camera.transform.position, camPos, cameraFollowSpeed * Time.deltaTime);
     }
 
     void OnCollisionEnter(Collision col)

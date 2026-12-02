@@ -1,64 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
-using System;
-using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class Kicker_Controls_Left : MonoBehaviour
+/// <summary>
+/// Rod driven by the "left hand": left half of the touch screen, left stick, and in two-handed
+/// mode the mouse (left-handed setting) or the keyboard (right-handed setting).
+/// Movement: <see cref="KickerRodMotor"/>, input: <see cref="KickerInput"/>.
+/// </summary>
+public class Kicker_Controls_Left : KickerControlsBase
 {
-    [SerializeField]
-    private float left;
-    [SerializeField]
-    private float right;
-    [SerializeField]
-    private float speed = 1.5F;
-
-
-    void Start()
+    public override KickerHand Hand
     {
-
+        get { return KickerHand.Left; }
     }
-
-
-    void Update()
-    {
-
-        foreach(Touch t in Input.touches)
-        {
-            if(t.rawPosition.x < (Screen.width / 2)){
-
-                float v = speed * t.deltaPosition.x * GameVariables.invertedRotation;
-                transform.Rotate(v, 0, 0);
-
-                float h = -0.035F * t.deltaPosition.y * GameVariables.invertedMovement;
-                if (transform.position.x + h > left)
-                {
-                    return;
-                }
-                if (transform.position.x + h < right)
-                {
-                    return;
-                }
-                transform.position = transform.position + new Vector3(h, 0, 0);
-            }
-        }
-
-        if (!Input.touchSupported && Input.GetMouseButton(0))
-        {
-            float v = speed * Input.GetAxis("Mouse X") * 5;
-            transform.Rotate(v, 0, 0);
-
-            float h = -0.35F * Input.GetAxis("Mouse Y");
-            if (transform.position.x + h > left)
-            {
-                return;
-            }
-            if (transform.position.x + h < right)
-            {
-                return;
-            }
-            transform.position = transform.position + new Vector3(h, 0, 0);
-        }
-    }
-}  
-
+}

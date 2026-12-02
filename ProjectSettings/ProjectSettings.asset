@@ -792,7 +792,7 @@ PlayerSettings:
     m_VersionCode: 1
     m_VersionName: 
   apiCompatibilityLevel: 6
-  activeInputHandler: 0
+  activeInputHandler: 2
   cloudProjectId: 436593c2-2086-4b4d-a2d0-c93e04ee8b58
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []

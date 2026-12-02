@@ -8,9 +8,11 @@ public class Ball_Audio : MonoBehaviour
     [SerializeField] AudioClip slowrollingClip;
     [SerializeField] AudioClip thudClip;
     
+    [Tooltip("Minimum time between two thud sounds in seconds (was 20 frames = 0.33 s at 60 FPS).")]
+    [SerializeField] float thudCooldown = 0.33f;
+
     private Vector3 oldPos;
-    private int timer = 0;
-    private bool recentlyPlayed = false;
+    private float nextThudTime;
 
     void Start()
     {
@@ -39,23 +41,15 @@ public class Ball_Audio : MonoBehaviour
             GetComponent<AudioSource>().Stop();
 
         oldPos = transform.position;
-
-        if (recentlyPlayed)
-            timer++;
-        if(timer > 20)
-        {
-            recentlyPlayed = false;
-            timer = 0;
-        }
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (!recentlyPlayed)
+        // Time based instead of frame based, so it sounds the same at 60 and 144 FPS.
+        if (Time.time >= nextThudTime)
         {
             GetComponent<AudioSource>().PlayOneShot(thudClip, 0.8f);
-            recentlyPlayed = true;
+            nextThudTime = Time.time + thudCooldown;
         }
-            
     }
 }
