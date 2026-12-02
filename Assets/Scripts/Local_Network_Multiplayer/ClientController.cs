@@ -85,6 +85,7 @@ public class ClientController : MonoBehaviour
             Time.timeScale = 0.0f;
             rScore = "0";
             lScore = "0";
+            NetworkManager_Client.Singleton.Client.Disconnect();
             gameoverButton.SetActive(true);
         }
 

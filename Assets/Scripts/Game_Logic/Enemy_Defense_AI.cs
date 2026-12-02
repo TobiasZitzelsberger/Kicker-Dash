@@ -56,7 +56,7 @@ public class Enemy_Defense_AI : MonoBehaviour
             pos2.x = left;
         }
         
-        if (transform.position.z < ball.transform.position.z + 1.5f) //rotate to to 90 degree position if ball is in behind
+        if (transform.position.z < ball.transform.position.z - 1.0f) //rotate to to 90 degree position if ball is in behind
         {
             rb.constraints = RigidbodyConstraints.None;
             rb.constraints = RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationY | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezePositionY;
@@ -75,7 +75,7 @@ public class Enemy_Defense_AI : MonoBehaviour
         foreach (GameObject o in enemies)
         {
             float distance = Vector3.Distance(ball.transform.position, o.transform.position);
-            if (distance < 3.0F && transform.position.z > ball.transform.position.z - 1)  //Add torque when ball is in reach
+            if (distance < 3.15F && transform.position.z > ball.transform.position.z - 2.0f)  //Add torque when ball is in reach
             {
                 rb.constraints = RigidbodyConstraints.None;
                 rb.constraints = RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationY | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezePositionY;

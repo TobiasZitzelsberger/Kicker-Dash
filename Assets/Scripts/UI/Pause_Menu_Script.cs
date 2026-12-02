@@ -7,7 +7,11 @@ using UnityEngine.UI;
 public class Pause_Menu_Script : MonoBehaviour
 {
     [SerializeField]
+    private GameObject resetButton;
+    [SerializeField]
     private GameObject pauseButton;
+    [SerializeField]
+    private GameObject audioButton;
     [SerializeField]
     private GameObject quitMenu;
     [SerializeField]
@@ -18,6 +22,11 @@ public class Pause_Menu_Script : MonoBehaviour
     private GameObject invertButton;
     [SerializeField]
     private GameObject resumeButton;
+
+    [SerializeField]
+    private GameObject ball;
+    [SerializeField]
+    private GameObject ballSpawn;
 
     // Start is called before the first frame update
     void Start()
@@ -56,6 +65,7 @@ public class Pause_Menu_Script : MonoBehaviour
     {
         pauseButton.SetActive(true);
         Time.timeScale = 1.0f;
+        AudioListener.pause = false;
         SceneManager.LoadScene("Main_Menu");
     }
 
@@ -97,5 +107,20 @@ public class Pause_Menu_Script : MonoBehaviour
         }
         PlayerData.NewData();
     }
-    
+
+    public void ToggleAudio()
+    {
+        AudioListener.pause = !AudioListener.pause;
+
+        if (AudioListener.pause)
+            audioButton.GetComponent<Image>().color = Color.gray;
+        else
+            audioButton.GetComponent<Image>().color = Color.white;
+    }
+
+    public void ResetBall()
+    {
+        ball.gameObject.GetComponent<Rigidbody>().velocity = new Vector3(0.0F, 0.0F, 0.0F);
+        ball.transform.position = ballSpawn.transform.position;
+    }
 }

@@ -58,17 +58,19 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts\Game_Logic\Kicker_Controls_Right.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Ball_Behavior.cs" />
+    <Compile Include="Assets\Scripts\Game_Logic\Ball_Audio.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Player_Controller.cs" />
     <Compile Include="Assets\UI_System\Code\Scripts\IP_UI_System.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Enemy_Defense_AI.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Goal_Script.cs" />
-    <Compile Include="Assets\Scripts\IP_Script.cs" />
+    <Compile Include="Assets\Scripts\Local_Network_Multiplayer\IP_Script.cs" />
     <Compile Include="Assets\Scripts\Local_Network_Multiplayer\ServerController.cs" />
     <Compile Include="Assets\UI_System\Code\Scripts\IP_UI_Screen.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Kicker_Controls_Left.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Camera_Behaviior.cs" />
     <Compile Include="Assets\Scripts\Local_Network_Multiplayer\MessageExtensions.cs" />
     <Compile Include="Assets\Scripts\UI\UI_Manager_Multiplayer.cs" />
+    <Compile Include="Assets\Scripts\Game_Logic\Challenge_Goal_Behavior.cs" />
     <Compile Include="Assets\Scripts\UI\Pause_Menu_Script.cs" />
     <Compile Include="Assets\Scripts\UI\Main_Menu_Script.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Enemy_AI.cs" />
@@ -78,12 +80,14 @@
     <Compile Include="Assets\Scripts\UI\RestartButton_Script.cs" />
     <Compile Include="Assets\Scripts\Local_Network_Multiplayer\Interpolator.cs" />
     <Compile Include="Assets\Scripts\Persistency\GameVariables.cs" />
+    <Compile Include="Assets\Scripts\Game_Logic\Challenge_Ball_Behavior.cs" />
     <Compile Include="Assets\UI_System\Code\Scripts\Screen_Types\IP_TimedUI_Screen.cs" />
     <Compile Include="Assets\Scripts\Game_Logic\Enemy_Goalkeeper_AI.cs" />
     <Compile Include="Assets\Scripts\Local_Network_Multiplayer\ClientController.cs" />
-    <Compile Include="Assets\Scripts\Camera_Behavior.cs" />
+    <Compile Include="Assets\Scripts\Game_Logic\Camera_Behavior.cs" />
     <Compile Include="Assets\Scripts\Local_Network_Multiplayer\TransformUpdate.cs" />
     <Compile Include="Assets\Scripts\Local_Network_Multiplayer\NetworkManager_Client.cs" />
+    <Compile Include="Assets\Scripts\Game_Logic\Challenge_Obstacle_Behavior.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

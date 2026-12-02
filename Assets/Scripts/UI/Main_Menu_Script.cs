@@ -8,7 +8,8 @@ using UnityEngine.UI;
 
 public class Main_Menu_Script : MonoBehaviour
 {
-    
+    [SerializeField]
+    private GameObject challengeMenu;
     [SerializeField]
     private GameObject gameModeMenu;
     [SerializeField]
@@ -93,6 +94,14 @@ public class Main_Menu_Script : MonoBehaviour
         multiplayerMenu.SetActive(true);
     }
 
+    public void ActivateChallengeMenu()
+    {
+        settingsButton.SetActive(false);
+        gameModeMenu.SetActive(false);
+        challengeMenu.SetActive(true);
+        backButton.SetActive(true);
+    }
+
     public void LoadHostMultiplayer()
     {
         Time.timeScale = 1.0f;
@@ -109,6 +118,7 @@ public class Main_Menu_Script : MonoBehaviour
     {
         backButton.SetActive(false);
         multiplayerMenu.SetActive(false);
+        challengeMenu.SetActive(false);
         difficultyMenu.SetActive(false);
         settingsMenu.SetActive(false);
         arenaSizeMenu.SetActive(false);
@@ -194,5 +204,35 @@ public class Main_Menu_Script : MonoBehaviour
             GameVariables.rightHandedControls = false;
         }
         PlayerData.NewData();
+    }
+
+    public void LoadChallengeOne()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene("Challenge_One");
+    }
+
+    public void LoadChallengeTwo()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene("Challenge_Two");
+    }
+
+    public void LoadChallengeThree()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene("Challenge_Three");
+    }
+
+    public void LoadChallengeFour()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene("Challenge_Four");
+    }
+
+    public void LoadChallengeFive()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene("Challenge_Five");
     }
 }

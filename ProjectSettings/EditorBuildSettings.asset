@@ -17,10 +17,22 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Multiplayer_Host.unity
     guid: 71fc9c64f85c1744892f435cbb485228
-  - enabled: 0
-    path: 
-    guid: 00000000000000000000000000000000
   - enabled: 1
     path: Assets/Scenes/Multiplayer_Client.unity
     guid: 855a598e3c2f32741938b1ad238a6789
+  - enabled: 1
+    path: Assets/Scenes/Challenge_Five.unity
+    guid: 5b9998758002bd54ea1b418165d14c55
+  - enabled: 1
+    path: Assets/Scenes/Challenge_Four.unity
+    guid: d892793096ffc914289bdf50565b6d14
+  - enabled: 1
+    path: Assets/Scenes/Challenge_One.unity
+    guid: 62777e233f459df4f8a7a050bc5e987a
+  - enabled: 1
+    path: Assets/Scenes/Challenge_Three.unity
+    guid: 955e79a7d2f1e074d9f406449ceceaf6
+  - enabled: 1
+    path: Assets/Scenes/Challenge_Two.unity
+    guid: 1c55d1c9b9e43f14da0246a7198755ad
   m_configObjects: {}

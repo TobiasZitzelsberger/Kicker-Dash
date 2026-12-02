@@ -674,7 +674,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 018c75894e203114a8035b419873c6c6, type: 2}
+  - {fileID: 2100000, guid: 9e6594207d8dc944495abba4bf66cd4a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1530,7 +1530,7 @@ MonoBehaviour:
   ballspawn: {fileID: 1496004389}
   timer_text: {fileID: 1107680010}
   camera: {fileID: 890588702}
-  addedForce: 450
+  addedForce: 500
 --- !u!82 &1055175250
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1541,7 +1541,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 0d512c7071137774fb56ec6ae4c69c84, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -1556,7 +1556,7 @@ AudioSource:
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
-  BypassListenerEffects: 0
+  BypassListenerEffects: 1
   BypassReverbZones: 0
   rolloffCustomCurve:
     serializedVersion: 2
@@ -1587,7 +1587,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.9
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -1627,6 +1627,21 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1055175251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055175243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba349042cc3e44146bcc74c06b421bd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fastrollingClip: {fileID: 8300000, guid: 0d512c7071137774fb56ec6ae4c69c84, type: 3}
+  slowrollingClip: {fileID: 8300000, guid: 77690c34b2b868c4a8a3fca8fa7237db, type: 3}
+  thudClip: {fileID: 8300000, guid: 3a658015cde8e994199c9d9329ac64eb, type: 3}
 --- !u!114 &1107680010 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3156420059984786457, guid: 574014b090612514488d5157069dad4f, type: 3}
@@ -2190,7 +2205,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 018c75894e203114a8035b419873c6c6, type: 2}
+  - {fileID: 2100000, guid: 9e6594207d8dc944495abba4bf66cd4a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2449,6 +2464,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 110455670, guid: 574014b090612514488d5157069dad4f, type: 3}
+      propertyPath: m_RootOrder
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 1099650120, guid: 574014b090612514488d5157069dad4f, type: 3}
+      propertyPath: audioButton
+      value: 
+      objectReference: {fileID: 3156420061091770132}
     - target: {fileID: 3156420060074575318, guid: 574014b090612514488d5157069dad4f, type: 3}
       propertyPath: m_Name
       value: Basic_UI
@@ -2537,8 +2560,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5364664946805225618, guid: 574014b090612514488d5157069dad4f, type: 3}
+      propertyPath: m_RootOrder
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5717297457537921688, guid: 574014b090612514488d5157069dad4f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 574014b090612514488d5157069dad4f, type: 3}
+--- !u!1 &3156420061091770132 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1695660394982386326, guid: 574014b090612514488d5157069dad4f, type: 3}
+  m_PrefabInstance: {fileID: 3156420061091770131}
+  m_PrefabAsset: {fileID: 0}
 --- !u!65 &5859411298683805304
 BoxCollider:
   m_ObjectHideFlags: 0

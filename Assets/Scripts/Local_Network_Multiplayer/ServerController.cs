@@ -75,6 +75,7 @@ public class ServerController : MonoBehaviour
         if (rightScore.text == "5" || leftScore.text == "5")
         {
             Time.timeScale = 0.0f;
+            NetworkManager_Server.Singleton.Server.Stop();
             gameoverButton.SetActive(true);
         }
     }

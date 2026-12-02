@@ -61,11 +61,13 @@ public class Ball_Behavior : MonoBehaviour
             timer_text.text = "";
         }
 
-
-        Message message = Message.Create(MessageSendMode.reliable, (ushort)ServerToClientId2.timer);
-        message.AddString(timer_text.text);
-        NetworkManager_Server.Singleton.Server.SendToAll(message);
-
+        if(NetworkManager_Server.Singleton != null)
+        {
+            Message message = Message.Create(MessageSendMode.reliable, (ushort)ServerToClientId2.timer);
+            message.AddString(timer_text.text);
+            NetworkManager_Server.Singleton.Server.SendToAll(message);
+        }
+        
         old_pos = transform.position;
 
         Vector3 camPos = camera.transform.position;

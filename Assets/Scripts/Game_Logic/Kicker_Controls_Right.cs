@@ -44,7 +44,7 @@ public class Kicker_Controls_Right : MonoBehaviour
             }
         }
 
-        if (Input.GetMouseButton(0))
+        if (!Input.touchSupported && Input.GetMouseButton(0))
         {
             float v = speed * Input.GetAxis("Mouse X") * 5;
             transform.Rotate(v, 0, 0);

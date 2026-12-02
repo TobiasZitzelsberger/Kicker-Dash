@@ -858,7 +858,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 018c75894e203114a8035b419873c6c6, type: 2}
+  - {fileID: 2100000, guid: 9e6594207d8dc944495abba4bf66cd4a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1657,6 +1657,117 @@ MonoBehaviour:
   timer_text: {fileID: 1833980207}
   camera: {fileID: 890588702}
   addedForce: 450
+--- !u!114 &1055175250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055175243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba349042cc3e44146bcc74c06b421bd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fastrollingClip: {fileID: 8300000, guid: 0d512c7071137774fb56ec6ae4c69c84, type: 3}
+  slowrollingClip: {fileID: 8300000, guid: 77690c34b2b868c4a8a3fca8fa7237db, type: 3}
+  thudClip: {fileID: 8300000, guid: 3a658015cde8e994199c9d9329ac64eb, type: 3}
+--- !u!82 &1055175251
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055175243}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 1
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.9
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1322155036
 GameObject:
   m_ObjectHideFlags: 0
@@ -2230,7 +2341,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 018c75894e203114a8035b419873c6c6, type: 2}
+  - {fileID: 2100000, guid: 9e6594207d8dc944495abba4bf66cd4a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2295,8 +2406,12 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 110455670, guid: 574014b090612514488d5157069dad4f, type: 3}
       propertyPath: m_RootOrder
-      value: 11
+      value: 12
       objectReference: {fileID: 0}
+    - target: {fileID: 1099650120, guid: 574014b090612514488d5157069dad4f, type: 3}
+      propertyPath: audioButton
+      value: 
+      objectReference: {fileID: 1847484959}
     - target: {fileID: 1099650120, guid: 574014b090612514488d5157069dad4f, type: 3}
       propertyPath: pauseButton
       value: 
@@ -2393,6 +2508,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5364664946805225618, guid: 574014b090612514488d5157069dad4f, type: 3}
+      propertyPath: m_RootOrder
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 5717297457537921688, guid: 574014b090612514488d5157069dad4f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6029819762714233296, guid: 574014b090612514488d5157069dad4f, type: 3}
+      propertyPath: m_RootOrder
+      value: 11
+      objectReference: {fileID: 0}
     - target: {fileID: 6500094439197958210, guid: 574014b090612514488d5157069dad4f, type: 3}
       propertyPath: m_text
       value: 
@@ -2415,6 +2542,11 @@ GameObject:
 --- !u!1 &1847484958 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 110455669, guid: 574014b090612514488d5157069dad4f, type: 3}
+  m_PrefabInstance: {fileID: 1847484956}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1847484959 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1695660394982386326, guid: 574014b090612514488d5157069dad4f, type: 3}
   m_PrefabInstance: {fileID: 1847484956}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1847484960 stripped
