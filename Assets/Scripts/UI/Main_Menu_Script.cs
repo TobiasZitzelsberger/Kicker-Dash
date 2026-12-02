@@ -43,7 +43,9 @@ public class Main_Menu_Script : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        // Escape / B: back to the game mode selection.
+        if (KickerInput.BackPressedThisFrame)
+            GoBack();
     }
 
     public void Load3v3()
