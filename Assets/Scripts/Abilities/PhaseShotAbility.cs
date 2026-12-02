@@ -8,6 +8,7 @@ using UnityEngine;
 public class PhaseShotAbility : ShotAbility
 {
     [SerializeField] private string displayName = "Phase Shot";
+    [SerializeField] private string description = "Passes through the opponent field players. The keeper still blocks.";
     [SerializeField] private Color color = new Color(0.75f, 0.4f, 1f);
     [SerializeField] private float energyCost = 60f;
     [SerializeField] private float minSwingSpeed = 6f;
@@ -23,6 +24,21 @@ public class PhaseShotAbility : ShotAbility
 
     [Tooltip("Off = the opponent goalkeeper can still block the ball.")]
     [SerializeField] private bool passGoalkeeper = false;
+
+    public override string Id
+    {
+        get { return "phase"; }
+    }
+
+    public override string Description
+    {
+        get { return description; }
+    }
+
+    public override float VisualDuration
+    {
+        get { return phaseDuration; }
+    }
 
     public override string DisplayName
     {
@@ -51,7 +67,8 @@ public class PhaseShotAbility : ShotAbility
         float speed = Mathf.Clamp(velocity.magnitude * speedMultiplier, minShotSpeed, maxShotSpeed);
 
         ball.Launch(direction * speed);
-        ball.StartPhase(OpponentRods.CollectColliders(shot.Rod, passGoalkeeper), phaseDuration);
+        KickerTeam target = shot.Team.Other();
+        ball.StartPhase(TeamRods.CollectColliders(target, shot.AttackDirection, shot.Shooter.position, passGoalkeeper), phaseDuration);
         ball.Highlight(color, phaseDuration);
     }
 }

@@ -21,11 +21,18 @@ public class Challenge_Ball_Behavior : MonoBehaviour
     [SerializeField]
     private float cameraFollowSpeed = 12f;
 
+    private BallContactModel contactModel;
+
 
     // Start is called before the first frame update
     void Start()
     {
         old_pos = transform.position;
+
+        // Angle from sliding, soft receiving and pinning (see BallContactModel).
+        contactModel = GetComponent<BallContactModel>();
+        if (contactModel == null)
+            contactModel = gameObject.AddComponent<BallContactModel>();
     }
 
     // Update is called once per frame
@@ -41,6 +48,10 @@ public class Challenge_Ball_Behavior : MonoBehaviour
 
     void OnCollisionEnter(Collision col)
     {
+        // The player is controlling the ball (soft reception / pin): no extra push.
+        if (contactModel != null && contactModel.ShouldSkipBumper(col))
+            return;
+
         // Calculate Angle Between the collision point and the player
         Vector3 dir = col.contacts[0].point - transform.position;
         // We then get the opposite (-Vector3) and normalize it

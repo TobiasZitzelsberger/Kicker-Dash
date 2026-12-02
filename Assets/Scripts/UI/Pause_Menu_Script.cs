@@ -48,9 +48,18 @@ public class Pause_Menu_Script : MonoBehaviour
             Current = null;
     }
 
+    void Start()
+    {
+        ApplyOnScreenButtons();
+    }
+
     // Update is called once per frame
     void Update()
     {
+        // The settings overlay handles Escape / B itself.
+        if (SettingsMenu.BlocksInput)
+            return;
+
         // Escape / Start toggles the menu, B / Circle closes it.
         if (KickerInput.PausePressedThisFrame)
             TogglePause();
@@ -141,6 +150,41 @@ public class Pause_Menu_Script : MonoBehaviour
     {
         settingsMenu.SetActive(true);
         pauseMenu.SetActive(false);
+
+        Transform panel = settingsMenu.transform.Find("Panel");
+        SettingsMenu.EnsureEntryButton(panel != null ? panel : settingsMenu.transform,
+            new Vector2(0f, -170f), new Vector2(420f, 72f), 30f, null);
+    }
+
+    /// <summary>
+    /// On PC the on-screen pause / reset / audio buttons are hidden by default (Escape, Backspace
+    /// and the volume setting replace them). Phones always show them.
+    /// </summary>
+    public void ApplyOnScreenButtons()
+    {
+        bool show = Application.isMobilePlatform || PlayerData.save.showOnScreenButtons;
+        SetButtonVisible(pauseButton, show);
+        SetButtonVisible(resetButton != null ? resetButton : FindChild("ResetBall_Button"), show);
+        SetButtonVisible(audioButton != null ? audioButton : FindChild("Audio_Button"), show);
+    }
+
+    GameObject FindChild(string childName)
+    {
+        Transform child = transform.Find(childName);
+        return child != null ? child.gameObject : null;
+    }
+
+    static void SetButtonVisible(GameObject button, bool visible)
+    {
+        if (button == null)
+            return;
+        // A CanvasGroup survives the SetActive calls of the menu logic.
+        CanvasGroup group = button.GetComponent<CanvasGroup>();
+        if (group == null)
+            group = button.AddComponent<CanvasGroup>();
+        group.alpha = visible ? 1f : 0f;
+        group.interactable = visible;
+        group.blocksRaycasts = visible;
     }
 
     public void InvertControls()

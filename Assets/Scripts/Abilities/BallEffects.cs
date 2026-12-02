@@ -31,8 +31,23 @@ public class BallEffects : MonoBehaviour
     private readonly List<Collider> phasedColliders = new List<Collider>();
     private float phaseTimeLeft;
 
+    private float bankTimeLeft;
+    private int bankBouncesLeft;
+    private float bankSpeedFactor = 1f;
+    private Vector3 velocityAfterFixedUpdate;
+
+    private bool turnPending;
+    private float turnDelay;
+    private float turnRate;
+    private float turnDuration;
+
     private float highlightTimeLeft;
     private Vector3 lastPosition;
+    private float launchTime = -999f;
+
+    // The shot that started an effect is reported in the same collision callbacks that
+    // BallEffects receives: rod contacts right after a launch must not cancel the effect.
+    private const float LaunchGraceTime = 0.1f;
 
     public bool IsSpinning
     {
@@ -90,6 +105,7 @@ public class BallEffects : MonoBehaviour
     {
         velocity.y = 0f;
         body.velocity = velocity;
+        launchTime = Time.time;
     }
 
     /// <summary>Coloured trail and tint for the given time.</summary>
@@ -143,10 +159,30 @@ public class BallEffects : MonoBehaviour
         phaseTimeLeft = duration;
     }
 
+    /// <summary>Wall bounces keep (speedFactor x) their speed for a while.</summary>
+    public void StartBank(float duration, int bounces, float speedFactor)
+    {
+        bankTimeLeft = duration;
+        bankBouncesLeft = bounces;
+        bankSpeedFactor = speedFactor;
+    }
+
+    /// <summary>After <paramref name="delay"/> seconds the flight direction turns by <paramref name="angle"/> degrees within <paramref name="duration"/>.</summary>
+    public void ScheduleTurn(float delay, float angle, float duration)
+    {
+        turnPending = true;
+        turnDelay = delay;
+        turnDuration = Mathf.Max(0.02f, duration);
+        turnRate = angle / turnDuration;
+    }
+
     public void ClearEffects()
     {
         spinTimeLeft = 0f;
         spinRate = 0f;
+        bankTimeLeft = 0f;
+        bankBouncesLeft = 0;
+        turnPending = false;
         EndPhase();
         EndHighlight();
         if (trail != null)
@@ -191,6 +227,22 @@ public class BallEffects : MonoBehaviour
                 EndPhase();
             }
         }
+
+        if (turnPending)
+        {
+            turnDelay -= deltaTime;
+            if (turnDelay <= 0f)
+            {
+                turnPending = false;
+                StartSpin(turnRate, 0f, turnDuration);
+            }
+        }
+
+        if (bankTimeLeft > 0f)
+        {
+            bankTimeLeft -= deltaTime;
+        }
+        velocityAfterFixedUpdate = body.velocity;
     }
 
     private void Update()
@@ -208,19 +260,54 @@ public class BallEffects : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (spinTimeLeft <= 0f)
+        // Rods have a rigidbody, walls do not.
+        bool hitRod = collision.rigidbody != null;
+        if (hitRod && Time.time - launchTime < LaunchGraceTime)
         {
             return;
         }
-        // Rods have a rigidbody, walls do not: a figure stops the spin, a wall bounce halves it.
-        if (collision.rigidbody != null)
+
+        // Any contact before the break cancels a fake.
+        turnPending = false;
+
+        if (spinTimeLeft > 0f)
         {
-            spinTimeLeft = 0f;
-            spinRate = 0f;
+            // A figure stops the spin, a wall bounce halves it.
+            if (hitRod)
+            {
+                spinTimeLeft = 0f;
+                spinRate = 0f;
+            }
+            else
+            {
+                spinRate *= 0.5f;
+            }
         }
-        else
+
+        if (bankTimeLeft > 0f && bankBouncesLeft > 0)
         {
-            spinRate *= 0.5f;
+            if (hitRod)
+            {
+                bankTimeLeft = 0f;
+                bankBouncesLeft = 0;
+            }
+            else
+            {
+                // Keep the speed the ball had before the wall, only the direction changes.
+                bankBouncesLeft--;
+                Vector3 before = velocityAfterFixedUpdate;
+                before.y = 0f;
+                Vector3 velocity = body.velocity;
+                Vector3 planar = new Vector3(velocity.x, 0f, velocity.z);
+                float wanted = before.magnitude * bankSpeedFactor;
+                if (planar.sqrMagnitude > 0.01f && planar.magnitude < wanted)
+                {
+                    planar = planar.normalized * wanted;
+                    velocity.x = planar.x;
+                    velocity.z = planar.z;
+                    body.velocity = velocity;
+                }
+            }
         }
     }
 

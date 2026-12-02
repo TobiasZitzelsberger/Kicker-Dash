@@ -6,6 +6,19 @@ Dieses Dokument enthält, was mir im Code aufgefallen ist, was der erste PR (`fe
 
 ---
 
+## Stand
+
+| PR | Inhalt |
+|---|---|
+| #3 | PC-Steuerung (Maus/Tastatur, Controller), erste drei Abilities, PC-Fixes |
+| #4 | Kontaktmodell (Winkel, Annehmen, Pinnen), Abilities-Ausbau (Loadout, KI, Touch, Glow, Multiplayer, Bank- und Fake-Shot), Einstellungsmenü mit Tastenbelegung, Controller-Navigation in allen Menüs, Aufräumen (MatchScore, KI-Basisklasse, toter Code) |
+
+Offen sind vor allem 3.1 (Schussmodell auf Schwunggeschwindigkeit), 3.4 (Controller-Feinschliff) und 3.5 (Kurbeln), außerdem Release-Themen wie Steam und Build-Pipeline.
+
+**Neu entdeckt beim Zusammenführen der KI:** Die Abfrage „Rotation sperren“ liest die x-Komponente des Quaternions, und die ist bei allen um 180° gedrehten Gegnerstangen immer 0. Ist auch nur *eine* Figur der Stange außer Reichweite, wird die Drehung im selben Physikschritt gesperrt. Die KI schießt deshalb seltener, als der Code vermuten lässt. Das Verhalten ist bewusst unverändert. Mit `Fix Kick Lock` an der KI-Stange lässt sich die Korrektur testen, danach muss die Schwierigkeit neu abgestimmt werden.
+
+---
+
 ## 1. Was der erste PR umsetzt
 
 | Bereich | Umsetzung |

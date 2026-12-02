@@ -10,12 +10,15 @@ public enum ServerToClientId : ushort
     score = 3,
     sync = 4,
     timer = 5,
+    abilityState = 6,
+    abilityFired = 7,
 }
 
 public enum ClientToServerId : ushort
 {
     name = 4,
     clientPositions = 5,
+    abilityArm = 6,
 }
 
 public class NetworkManager_Client : MonoBehaviour

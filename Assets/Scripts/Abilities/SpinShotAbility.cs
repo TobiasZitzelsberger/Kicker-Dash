@@ -10,6 +10,7 @@ using UnityEngine;
 public class SpinShotAbility : ShotAbility
 {
     [SerializeField] private string displayName = "Spin Shot";
+    [SerializeField] private string description = "Leaves to the side you slide to, then curves back around a blocker.";
     [SerializeField] private Color color = new Color(0.3f, 0.85f, 1f);
     [SerializeField] private float energyCost = 30f;
     [SerializeField] private float minSwingSpeed = 5f;
@@ -33,6 +34,21 @@ public class SpinShotAbility : ShotAbility
 
     [Tooltip("Sideways figure speed (units/s) needed to pick the side; below it the hit position decides.")]
     [SerializeField] private float lateralSpeedThreshold = 1f;
+
+    public override string Id
+    {
+        get { return "spin"; }
+    }
+
+    public override string Description
+    {
+        get { return description; }
+    }
+
+    public override float VisualDuration
+    {
+        get { return curveDuration; }
+    }
 
     public override string DisplayName
     {
@@ -59,13 +75,7 @@ public class SpinShotAbility : ShotAbility
         Vector3 velocity = ball.PlanarVelocity;
         Vector3 direction = ForwardShotDirection(shot, velocity);
 
-        float side = shot.LateralSpeed;
-        if (Mathf.Abs(side) < lateralSpeedThreshold)
-        {
-            // Hit on the left half of the ball pushes it to the right and vice versa.
-            side = -shot.ContactOffset;
-        }
-        float sign = side >= 0f ? 1f : -1f;
+        float sign = shot.SideSign(lateralSpeedThreshold);
 
         // Positive angle around "up" turns a direction to its right (= LateralDirection).
         direction = Quaternion.AngleAxis(sign * launchAngle, Vector3.up) * direction;

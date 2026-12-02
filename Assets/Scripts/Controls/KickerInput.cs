@@ -24,8 +24,9 @@ public class KickerInput : MonoBehaviour
     /// <summary>Touch slide factor of the mobile version (world units per pixel).</summary>
     private const float TouchSlidePerPixel = 0.035f;
 
-    private static readonly string[] KeyboardAbilityHints = { "Q / LMB", "E / RMB", "Space / MMB" };
-    private static readonly string[] GamepadAbilityHints = { "RT", "LT", "RB / LB" };
+    // Binding index of the keyboard and the gamepad binding inside the ability actions.
+    public const int KeyboardBindingIndex = 0;
+    public const int GamepadBindingIndex = 2;
 
     private static KickerInput instance;
 
@@ -57,10 +58,47 @@ public class KickerInput : MonoBehaviour
 
     private Coroutine rumbleRoutine;
     private Gamepad rumblePad;
+    private bool isPlaying;
 
     public static InputScheme ActiveScheme
     {
         get { return instance != null ? instance.activeScheme : InputScheme.Touch; }
+    }
+
+    /// <summary>The input actions (for the rebinding menu). Null before the first scene loads.</summary>
+    public static KickerInputActions Actions
+    {
+        get { return instance != null ? instance.actions : null; }
+    }
+
+    /// <summary>A match is running and no menu is open (rods are driven, time runs).</summary>
+    public static bool IsPlaying
+    {
+        get { return instance != null && instance.isPlaying; }
+    }
+
+    /// <summary>Applies key bindings stored by <see cref="SaveBindingOverrides"/>.</summary>
+    public static void LoadBindingOverrides(string json)
+    {
+        if (instance == null || instance.actions == null)
+        {
+            return;
+        }
+        instance.actions.Map.RemoveAllBindingOverrides();
+        if (!string.IsNullOrEmpty(json))
+        {
+            instance.actions.Map.LoadBindingOverridesFromJson(json);
+        }
+    }
+
+    /// <summary>Current key bindings that differ from the defaults, as JSON.</summary>
+    public static string SaveBindingOverrides()
+    {
+        if (instance == null || instance.actions == null)
+        {
+            return string.Empty;
+        }
+        return instance.actions.Map.SaveBindingOverridesAsJson();
     }
 
     /// <summary>Escape or Start.</summary>
@@ -93,12 +131,18 @@ public class KickerInput : MonoBehaviour
         {
             return string.Empty;
         }
+        if (instance == null || instance.actions == null)
+        {
+            return string.Empty;
+        }
+        // Built from the bindings, so rebinding in the settings shows up here as well.
+        InputAction action = instance.actions.Abilities[slot];
         switch (ActiveScheme)
         {
             case InputScheme.Gamepad:
-                return GamepadAbilityHints[slot];
+                return action.GetBindingDisplayString(GamepadBindingIndex);
             case InputScheme.MouseKeyboard:
-                return KeyboardAbilityHints[slot];
+                return action.GetBindingDisplayString(KeyboardBindingIndex);
             default:
                 return string.Empty;
         }
@@ -151,6 +195,24 @@ public class KickerInput : MonoBehaviour
         activeScheme = Application.isMobilePlatform ? InputScheme.Touch : InputScheme.MouseKeyboard;
         actions = new KickerInputActions();
         actions.Enable();
+
+        // Settings (sensitivity, key bindings, ...) before the first scene uses them.
+        if (PlayerData.IsLoaded)
+        {
+            PlayerData.ApplyControls();
+        }
+        else
+        {
+            PlayerData.LoadSavedData();
+        }
+
+        // Controller / keyboard navigation for every menu.
+        gameObject.AddComponent<UiNavigation>();
+    }
+
+    private void Start()
+    {
+        PlayerData.ApplyGraphics();
     }
 
     private void OnDestroy()
@@ -211,6 +273,10 @@ public class KickerInput : MonoBehaviour
         for (int i = 0; i < Input.touchCount; i++)
         {
             Touch touch = Input.GetTouch(i);
+            if (AbilityHud.IsOverHud(touch.rawPosition))
+            {
+                continue; // ability buttons, not rod control
+            }
             touchedThisFrame = true;
             if (touch.rawPosition.x < half)
             {
@@ -236,8 +302,12 @@ public class KickerInput : MonoBehaviour
                 {
                     continue;
                 }
-                touchedThisFrame = true;
                 Vector2 start = touch.startPosition.ReadValue();
+                if (AbilityHud.IsOverHud(start))
+                {
+                    continue; // ability buttons, not rod control
+                }
+                touchedThisFrame = true;
                 Vector2 delta = touch.delta.ReadValue();
                 if (start.x < half)
                 {
@@ -449,6 +519,8 @@ public class KickerInput : MonoBehaviour
     {
         if (Application.isMobilePlatform)
         {
+            int frame = KickerRodMotor.LastDrivenFrame;
+            isPlaying = frame >= 0 && frame >= Time.frameCount - 1 && Time.timeScale > 0f;
             return;
         }
 
@@ -456,7 +528,8 @@ public class KickerInput : MonoBehaviour
         bool inMatch = drivenFrame >= 0 && drivenFrame >= Time.frameCount - 1;
         Pause_Menu_Script menu = Pause_Menu_Script.Current;
         bool menuOpen = menu != null && menu.IsMenuOpen;
-        bool playing = inMatch && !menuOpen && Time.timeScale > 0f && Application.isFocused;
+        bool playing = inMatch && !menuOpen && !SettingsMenu.IsOpen && Time.timeScale > 0f && Application.isFocused;
+        isPlaying = playing;
 
         // Mouse play: lock and hide the cursor. Controller play: just hide it.
         CursorLockMode lockMode = playing && activeScheme == InputScheme.MouseKeyboard

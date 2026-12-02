@@ -18,6 +18,13 @@ public class Enemy_Goalkeeper_AI : MonoBehaviour
 
     private float distance;
 
+    void Awake()
+    {
+        // Lets shots, abilities and the "armed" glow see this rod as an opponent rod.
+        if (GetComponent<RodVelocityTracker>() == null)
+            gameObject.AddComponent<RodVelocityTracker>();
+    }
+
     // Start is called before the first frame update
     void Start()
     {

@@ -12,14 +12,20 @@ public class Goal_Script : MonoBehaviour
     [SerializeField]
     private GameObject ballspawn;
 
-    // Update is called once per frame
-    void Start()
+    /// <summary>Goals counted by this goal trigger.</summary>
+    public int Score
     {
+        get { return score; }
     }
 
-    private void Update()
+    void OnEnable()
     {
-        
+        MatchScore.Register(this);
+    }
+
+    void OnDisable()
+    {
+        MatchScore.Unregister(this);
     }
 
     void OnTriggerEnter(Collider col)
@@ -30,6 +36,7 @@ public class Goal_Script : MonoBehaviour
             scoreboard.text = score.ToString();
             col.gameObject.transform.position = ballspawn.transform.position;
             col.gameObject.GetComponent<Rigidbody>().velocity = new Vector3(0.0F, 0.0F, 0.0F);
+            MatchScore.NotifyGoal(this);
         }
     }
 }
